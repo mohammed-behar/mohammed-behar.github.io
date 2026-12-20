@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mohammed Behar — Ingénieur d'État • Tech, MedTech & Solutions Sur Mesure</title>
   <meta name="description" content="Portfolio interactif 3D de Mohammed Behar, Ingénieur d'État en Informatique. Conception, développement et installation de solutions web et mobiles sur mesure pour cliniques, cabinets médicaux, écoles privées et entreprises." />
   <meta property="og:title" content="Mohammed Behar — Ingénieur d'État • Tech & MedTech" />
@@ -43,7 +43,14 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
       font-family: var(--font-body);
@@ -51,8 +58,24 @@
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      width: 100%;
+      max-width: 100%;
       overflow-x: hidden;
+      overflow-x: clip;
       min-height: 100vh;
+    }
+
+    main, section, footer {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* Prevent CSS Grid children from pushing width beyond mobile viewport */
+    .hero > *, .about-grid > *, .studio-stage > *, .stack-layout > *,
+    .cfg-summary > *, .contact-layout > *, .bento-6 > *, .sector-strip > *,
+    .cfg-grid-4 > *, .cfg-grid-3 > *, .channels-grid > *, .timeline-5 > *,
+    .stack-cats > *, .pillars-2x2 > *, .mock-kpis > * {
+      min-width: 0;
     }
 
     h1, h2, h3, h4, .brand { font-family: var(--font-display); }
@@ -403,6 +426,7 @@
     .typing-row {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 9px;
       font-family: var(--font-mono);
       font-size: 0.85rem;
@@ -413,6 +437,7 @@
       border-radius: 10px;
       margin-bottom: 16px;
       min-height: 36px;
+      max-width: 100%;
     }
     .caret { width: 2px; height: 15px; background: var(--emerald); animation: blink 0.85s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
@@ -667,6 +692,8 @@
     /* ================= TICKER MARQUEE ================= */
     .ticker {
       overflow: hidden;
+      width: 100%;
+      max-width: 100%;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: rgba(6, 13, 27, 0.65);
@@ -1081,6 +1108,7 @@
       position: relative;
       flex: 1;
       min-height: 310px;
+      overflow: hidden;
       cursor: grab;
       user-select: none;
       touch-action: none;
@@ -1369,7 +1397,7 @@
       border-radius: 12px;
       padding: 12px 14px;
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 16px;
       outline: none;
       margin-bottom: 12px;
       transition: border-color 0.2s ease;
@@ -1455,8 +1483,27 @@
       .phone-frame.left, .phone-frame.center, .phone-frame.right { transform: none; width: min(290px, 100%); }
     }
     @media (max-width: 580px) {
+      .container { padding: 0 16px; }
+      section { padding: 54px 0; }
+      h1 { font-size: clamp(2rem, 9.2vw, 2.6rem); }
+      .sec-title { font-size: clamp(1.45rem, 6.8vw, 1.9rem); }
+      .typing-row { font-size: 0.76rem; padding: 7px 11px; }
+      .ecg-divider { max-width: 100%; }
+      .hero-hud-card { padding: 18px 16px; overflow: hidden; }
+      .orbital-core { width: 184px; height: 184px; }
+      .avatar-ring { width: 136px; height: 136px; }
+      .term-badge { display: none; }
+      .term-body { font-size: 0.74rem; padding: 14px; overflow-x: auto; }
       .bento-6, .sector-strip, .cfg-grid-4, .cfg-grid-3, .studio-modules, .pillars-2x2, .stack-cats, .timeline-5 { grid-template-columns: 1fr; }
-      .studio-stage, .config-card, .hub-shell { padding: 20px; }
+      .studio-stage, .config-card, .hub-shell, .contact-panel { padding: 18px 16px; }
+      .browser-mock { border-radius: 16px; }
+      .mock-kpis { grid-template-columns: 1fr; }
+      .mock-feed-row { flex-wrap: wrap; gap: 6px; }
+      .floating-toast { position: static; margin-top: 12px; animation: none; justify-content: center; }
+      .link-row { padding: 11px 12px; font-size: 0.84rem; word-break: break-word; }
+      .floating-actions { bottom: 14px; right: 14px; }
+      .wa-float { padding: 10px 14px; font-size: 0.8rem; }
+      .synth-floor { left: 0; right: 0; }
       .hero .btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -2155,7 +2202,7 @@
         <div class="contact-panel">
           <h3 style="margin-bottom:6px;" data-i18n="ct.formT">Message Express (Sans inscription)</h3>
           <p style="font-size:0.86rem;color:var(--muted);margin-bottom:18px;" data-i18n="ct.formD">Votre message est préparé directement sur votre appareil puis ouvert dans WhatsApp ou votre messagerie.</p>
-          <input type="text" id="directName" class="field-input" placeholder="Votre nom / établissement (optionnel)" data-i18n-placeholder="ct.phName" />
+          <input type="text" id="directName" class="field-input" placeholder="Nom / établissement (optionnel)" data-i18n-placeholder="ct.phName" />
           <textarea id="directMsg" class="field-input" placeholder="Décrivez votre besoin (clinique, cabinet, école, site web, application)..." data-i18n-placeholder="ct.phMsg"></textarea>
           <div class="cta-row">
             <a id="directWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary magnetic" style="flex:1;" data-i18n="ct.waBtn">Envoyer via WhatsApp</a>
@@ -2383,7 +2430,8 @@
       stage.addEventListener("pointerup", () => { dragging = false; });
 
       function tickSphere() {
-        const rad = Math.min(stage.clientWidth, stage.clientHeight) * 0.39;
+        const radFactor = window.innerWidth < 580 ? 0.31 : 0.39;
+        const rad = Math.min(stage.clientWidth, stage.clientHeight) * radFactor;
         const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
         const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
 
@@ -2480,7 +2528,7 @@
         "ct.n2": "Proposition claire d'architecture et de plan de mise en place.",
         "ct.n3": "Développement sur mesure et installation clé en main.",
         "ct.formT": "Message Express (Sans inscription)", "ct.formD": "Votre message est préparé directement sur votre appareil puis ouvert dans WhatsApp ou votre messagerie.",
-        "ct.phName": "Votre nom / établissement (optionnel)", "ct.phMsg": "Décrivez votre besoin (clinique, cabinet, école, site web, application)...",
+        "ct.phName": "Nom / établissement (optionnel)", "ct.phMsg": "Décrivez votre besoin (clinique, cabinet, école, site web, application)...",
         "ct.waBtn": "Envoyer via WhatsApp", "ct.mailBtn": "Envoyer par E-mail",
         "footer.copy": "© 2026 Mohammed Behar — Ingénieur d'État en Informatique • Oujda, Maroc",
         copied: "Récapitulatif copié !"
