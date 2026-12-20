@@ -4,107 +4,156 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohammed Behar — Ingénieur d'État • Tech & MedTech</title>
-  <meta name="description" content="Portfolio de Mohammed Behar, Ingénieur d'État en Informatique. Développement Full-Stack, IA, Data, interopérabilité et solutions numériques pour la santé et l'entreprise." />
+  <meta name="description" content="Portfolio de Mohammed Behar, Ingénieur d'État en Informatique. Conception, développement et installation de sites et solutions web, IA, Data et santé numérique." />
+  <meta property="og:title" content="Mohammed Behar — Ingénieur d'État • Tech & MedTech" />
+  <meta property="og:description" content="Conception, développement et installation de sites et solutions web, santé numérique, Data & IA." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050810;
-      --bg-card: rgba(13, 19, 33, 0.72);
+      --bg: #04070f;
+      --bg-elevated: rgba(11, 18, 33, 0.78);
+      --bg-card: rgba(13, 21, 38, 0.72);
+      --bg-card-strong: rgba(16, 25, 45, 0.92);
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.5);
+      --border-hover: rgba(56, 189, 248, 0.48);
       --text: #f8fafc;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #10b981;
       --accent-3: #818cf8;
+      --fb: #3b82f6;
+      --wa: #22c55e;
+      --ig: #ec4899;
       --radius: 20px;
+      --radius-lg: 28px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.42);
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: var(--font-body);
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       position: relative;
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: var(--font-display);
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* Top Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 200;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+      transition: width 0.08s linear;
+    }
+
+    /* Interactive Neural / Bio-Data Canvas */
+    #bioCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+      opacity: 0.58;
     }
 
     /* Animated Ambient Background Orbs */
     .bg-orbs {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -4;
       overflow: hidden;
       pointer-events: none;
     }
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(90px);
+      filter: blur(100px);
       opacity: 0.16;
-      animation: drift 16s ease-in-out infinite alternate;
+      animation: drift 18s ease-in-out infinite alternate;
     }
     .orb-1 {
-      width: 480px; height: 480px;
+      width: 520px; height: 520px;
       background: var(--accent);
-      top: -120px; left: -100px;
+      top: -140px; left: -120px;
     }
     .orb-2 {
-      width: 420px; height: 420px;
+      width: 440px; height: 440px;
       background: var(--accent-2);
-      top: 25%; right: -120px;
-      animation-delay: -5s;
+      top: 28%; right: -140px;
+      animation-delay: -6s;
     }
     .orb-3 {
-      width: 380px; height: 380px;
+      width: 420px; height: 420px;
       background: var(--accent-3);
-      bottom: -100px; left: 30%;
-      animation-delay: -10s;
+      bottom: -120px; left: 26%;
+      animation-delay: -11s;
     }
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, 35px) scale(1.12); }
+      100% { transform: translate(45px, 38px) scale(1.12); }
     }
 
-    /* Subtle Cursor Spotlight */
+    /* Cursor Spotlight */
     .spotlight {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
-      background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.08), transparent 45%);
+      background: radial-gradient(640px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.085), transparent 46%);
     }
 
     /* Subtle Grid Overlay */
     .grid-bg {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+        linear-gradient(rgba(255,255,255,0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.024) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 86%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 86%);
     }
 
     .container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
     /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(5, 8, 16, 0.78);
+      z-index: 120;
+      background: rgba(4, 7, 15, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -113,44 +162,196 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 68px;
+      height: 70px;
+      gap: 16px;
     }
     .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-weight: 800;
+      font-size: 1.04rem;
       letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
+      white-space: nowrap;
     }
     .brand-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
       animation: pulse 2.2s infinite;
     }
     .nav-links {
       display: flex;
-      gap: 24px;
+      align-items: center;
+      gap: 22px;
     }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
+      position: relative;
+      padding: 6px 0;
       transition: color 0.2s ease;
+      white-space: nowrap;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #03101d;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+    .lang-btn:not(.active):hover {
+      color: var(--text);
+    }
+
+    /* Mobile Hamburger */
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .menu-toggle:hover {
+      border-color: var(--border-hover);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(300px, 84vw);
+      background: rgba(9, 15, 28, 0.97);
+      border-left: 1px solid var(--border);
+      z-index: 150;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .drawer-links a:hover {
+      background: rgba(56, 189, 248, 0.09);
+      border-color: rgba(56, 189, 248, 0.24);
+      color: var(--text);
+    }
 
     /* Hero */
     .hero {
-      padding: 76px 0 48px;
+      padding: 68px 0 42px;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.24fr 0.76fr;
       gap: 44px;
       align-items: center;
     }
@@ -160,12 +361,12 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      color: var(--accent-2);
-      font-size: 0.82rem;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .pulse {
       width: 8px;
@@ -180,10 +381,10 @@
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
     h1 {
-      font-size: clamp(2.15rem, 5vw, 3.45rem);
-      line-height: 1.12;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.09;
       letter-spacing: -0.035em;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-weight: 800;
     }
     .gradient {
@@ -197,34 +398,97 @@
       0% { background-position: 0% 50%; }
       100% { background-position: 300% 50%; }
     }
+
+    /* Dynamic Rotating Specialty */
+    .rotating-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 7px 14px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      min-height: 36px;
+      max-width: 100%;
+    }
+    .role-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: var(--accent-2);
+      animation: blink 0.9s steps(1) infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
     .hero-desc {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 28px;
+      max-width: 580px;
+      margin-bottom: 22px;
     }
 
-    /* Animated ECG / Pulse Line */
-    .ecg-wrap {
+    /* Live Interactive ECG Telemetry Widget */
+    .ecg-monitor {
+      max-width: 470px;
+      background: rgba(7, 12, 24, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 16px;
+      padding: 10px 14px 12px;
+      margin-bottom: 26px;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 24px rgba(16, 185, 129, 0.05);
+    }
+    .ecg-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .ecg-telemetry {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #34d399;
+      font-weight: 600;
+    }
+    .ecg-controls {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .ecg-mini-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ecg-mini-btn:hover,
+    .ecg-mini-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    #ecgCanvas {
       width: 100%;
-      max-width: 440px;
-      height: 44px;
-      margin-bottom: 28px;
-      overflow: hidden;
-      opacity: 0.9;
-    }
-    .ecg-path {
-      stroke-dasharray: 900;
-      stroke-dashoffset: 900;
-      animation: ecgDraw 3.6s ease-in-out infinite;
-    }
-    @keyframes ecgDraw {
-      0% { stroke-dashoffset: 900; opacity: 0.3; }
-      45% { stroke-dashoffset: 0; opacity: 1; }
-      80% { stroke-dashoffset: 0; opacity: 0.85; }
-      100% { stroke-dashoffset: -900; opacity: 0.2; }
+      height: 52px;
+      display: block;
     }
 
+    /* Buttons */
     .cta-row {
       display: flex;
       flex-wrap: wrap;
@@ -237,77 +501,104 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 25px;
-      border-radius: 12px;
+      padding: 13px 22px;
+      border-radius: 13px;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), #0284c7);
       color: #03101d;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.28);
     }
     .btn-primary::after {
       content: "";
       position: absolute;
       top: 0; left: -120%;
-      width: 60%; height: 100%;
+      width: 55%; height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
       transform: skewX(-20deg);
-      animation: shimmer 4s infinite;
+      animation: shimmer 4.2s infinite;
     }
     @keyframes shimmer {
-      0%, 60% { left: -120%; }
-      100% { left: 160%; }
+      0%, 62% { left: -120%; }
+      100% { left: 165%; }
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.42);
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.42);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150f;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.26);
+    }
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.4);
     }
     .btn-ghost {
       background: var(--bg-card);
       color: var(--text);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(8px);
+      border-color: var(--border);
+      backdrop-filter: blur(10px);
     }
     .btn-ghost:hover {
       border-color: var(--border-hover);
-      background: rgba(25, 34, 54, 0.9);
+      background: rgba(24, 35, 58, 0.92);
       transform: translateY(-2px);
     }
 
-    /* Floating Profile Card */
+    /* 3D Tilt Profile Card */
     .profile-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px 24px;
+      background: linear-gradient(160deg, rgba(16, 25, 46, 0.85), rgba(9, 14, 27, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px 24px;
       text-align: center;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      animation: floatY 6s ease-in-out infinite;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s ease;
     }
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+    .profile-card:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .profile-badge-top {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
     }
     .avatar-ring {
-      width: 156px;
-      height: 156px;
-      margin: 0 auto 16px;
+      width: 172px;
+      height: 172px;
+      margin: 6px auto 18px;
       border-radius: 50%;
       padding: 4px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
       background-size: 200% 200%;
       animation: gradientFlow 5s linear infinite;
+      box-shadow: 0 12px 34px rgba(56, 189, 248, 0.22);
+      position: relative;
     }
     .avatar-ring img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 22%;
       border-radius: 50%;
       background: #0f172a;
       display: block;
@@ -316,97 +607,153 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #0f172a;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       font-weight: 800;
       color: var(--accent);
     }
     .profile-card h2 {
-      font-size: 1.24rem;
+      font-size: 1.32rem;
       margin-bottom: 4px;
+      letter-spacing: -0.02em;
     }
     .profile-card .handle {
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 14px;
       display: block;
+      font-family: var(--font-mono);
     }
     .profile-meta {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.77rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
     }
     .profile-meta span {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--border);
       padding: 5px 11px;
       border-radius: 999px;
     }
+    .profile-socials {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .icon-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .icon-pill:hover {
+      transform: translateY(-3px);
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .icon-pill.fb:hover { border-color: rgba(59, 130, 246, 0.6); background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+    .icon-pill.wa:hover { border-color: rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .icon-pill.ig:hover { border-color: rgba(236, 72, 153, 0.6); background: rgba(236, 72, 153, 0.16); color: #f472b6; }
 
     /* Key Metrics Strip */
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
       margin: 12px 0 28px;
     }
     .metric {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      text-align: center;
+      border-radius: 18px;
+      padding: 18px 16px;
       backdrop-filter: blur(10px);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .metric:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--border-hover);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+    .metric-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      display: block;
     }
     .metric strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--text);
       margin-bottom: 4px;
     }
     .metric span {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
+      line-height: 1.45;
+      display: block;
     }
 
     /* Sections */
     section {
-      padding: 56px 0;
+      padding: 64px 0;
       border-top: 1px solid var(--border);
     }
     .sec-head {
-      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
     }
     .sec-label {
       color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 6px;
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
       display: block;
     }
     .sec-title {
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
       letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 640px;
+      margin-top: 8px;
     }
 
-    /* Bento Grid */
+    /* Bento Grid & Interactive Cards */
     .bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
     .card {
@@ -414,16 +761,18 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 26px;
-      backdrop-filter: blur(12px);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      backdrop-filter: blur(14px);
+      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(56,189,248,0.06), transparent 55%);
+      background: linear-gradient(135deg, rgba(56,189,248,0.07), transparent 55%);
       opacity: 0;
       transition: opacity 0.28s ease;
       pointer-events: none;
@@ -432,31 +781,309 @@
     .card:hover {
       transform: translateY(-5px);
       border-color: var(--border-hover);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      box-shadow: var(--shadow-card);
     }
     .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
       margin-bottom: 16px;
     }
+    .card-icon.emerald {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.26);
+      color: #34d399;
+    }
+    .card-icon.indigo {
+      background: rgba(129, 140, 248, 0.11);
+      border-color: rgba(129, 140, 248, 0.28);
+      color: #a5b4fc;
+    }
     .card h3 {
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       margin-bottom: 8px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
     .card p {
       color: var(--muted);
       font-size: 0.92rem;
     }
+    .card-action {
+      margin-top: auto;
+      padding-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      width: fit-content;
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+    .card-action:hover {
+      gap: 10px;
+      color: #7dd3fc;
+    }
 
-    /* Uniform tags — no technology favored over another */
+    /* Tech & Santé Sharing Hub */
+    .content-hub {
+      background: linear-gradient(145deg, rgba(14, 24, 46, 0.85), rgba(8, 17, 29, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+    .content-hub::after {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .pillar-tab {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .pillar-tab:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+    .pillar-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(16, 185, 129, 0.16));
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--text);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.15);
+    }
+    .pillar-panel {
+      background: rgba(5, 10, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .pillar-panel h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+    .pillar-panel p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .pillar-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .pillar-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+    .pillar-bullets li::before {
+      content: "✦";
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .channel-card {
+      background: rgba(8, 14, 27, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .channel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+    .channel-card.fb:hover { border-color: rgba(59, 130, 246, 0.65); }
+    .channel-card.wa:hover { border-color: rgba(34, 197, 94, 0.65); }
+    .channel-card.ig:hover { border-color: rgba(236, 72, 153, 0.65); }
+    .channel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .channel-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .channel-card.fb .channel-icon { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .channel-card.wa .channel-icon { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .channel-card.ig .channel-icon { background: rgba(236, 72, 153, 0.16); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.35); }
+    .channel-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+    }
+    .channel-card strong {
+      font-size: 1rem;
+      font-family: var(--font-display);
+    }
+    .channel-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .channel-cta {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .channel-card.fb .channel-cta { color: #60a5fa; }
+    .channel-card.wa .channel-cta { color: #4ade80; }
+    .channel-card.ig .channel-cta { color: #f472b6; }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Solution Cards */
+    .project-card {
+      cursor: pointer;
+    }
+    .project-card.hidden {
+      display: none;
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .project-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+    .project-cat.web {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+    }
+    .project-cat.infra {
+      background: rgba(129, 140, 248, 0.14);
+      border-color: rgba(129, 140, 248, 0.34);
+      color: #c7d2fe;
+    }
+    .project-org {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Uniform tags */
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -471,41 +1098,466 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #e2e8f0;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, color 0.2s ease;
     }
     .tag:hover {
       border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(56, 189, 248, 0.08);
+      background: rgba(56, 189, 248, 0.09);
       transform: translateY(-2px);
     }
 
-    /* CTA Banner */
-    .cta-banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(16, 185, 129, 0.10), rgba(129, 140, 248, 0.10));
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 24px;
-      padding: 46px 28px;
-      text-align: center;
-      backdrop-filter: blur(14px);
+    /* Interactive Stack Explorer */
+    .stack-pill {
+      cursor: pointer;
+      user-select: none;
     }
-    .cta-banner h2 {
-      font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+    .stack-pill.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+    .stack-pill.dimmed {
+      display: none;
+    }
+    .stack-match-bar {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .stack-match-bar.visible {
+      display: flex;
+    }
+    .stack-match-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .match-chip {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .match-chip:hover {
+      background: rgba(16, 185, 129, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Interactive Process / Approach Timeline (no dates, no specific projects) */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3));
+      opacity: 0.45;
+    }
+    .tl-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tl-item:hover {
+      transform: translateX(4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+    }
+    .tl-dot {
+      position: absolute;
+      left: -27px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+    .tl-item.emerald .tl-dot {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+    }
+    .tl-item.indigo .tl-dot {
+      border-color: var(--accent-3);
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.7);
+    }
+    .tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .tl-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      color: #7dd3fc;
+    }
+    .tl-item.emerald .tl-badge {
+      background: rgba(16, 185, 129, 0.11);
+      border-color: rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+    }
+    .tl-item.indigo .tl-badge {
+      background: rgba(129, 140, 248, 0.12);
+      border-color: rgba(129, 140, 248, 0.3);
+      color: #c7d2fe;
+    }
+    .tl-org {
+      font-size: 0.86rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .tl-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Contact Builder */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      background: linear-gradient(135deg, rgba(13, 22, 42, 0.88), rgba(9, 15, 29, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      backdrop-filter: blur(16px);
+    }
+    .contact-info h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.2;
       margin-bottom: 12px;
       letter-spacing: -0.025em;
     }
-    .cta-banner p {
+    .contact-info p {
       color: var(--muted);
-      max-width: 580px;
-      margin: 0 auto 28px;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
+      margin-bottom: 22px;
     }
-    .cta-banner .cta-row {
+    .quick-copy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .copy-row-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .copy-row-label {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .copy-row-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .builder-box {
+      background: rgba(4, 8, 17, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .builder-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: block;
+      margin-bottom: 7px;
+    }
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topic-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .topic-chip:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+    .topic-chip.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+    .field-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .field-input:focus {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.05);
+    }
+    textarea.field-input {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .preview-box {
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px dashed rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .preview-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Solution Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
       justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: rgba(11, 18, 34, 0.97);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 1.25rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .modal h3 {
+      font-size: 1.45rem;
+      margin-top: 8px;
+      letter-spacing: -0.02em;
+    }
+    .modal-org {
+      font-size: 0.86rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .modal-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin: 18px 0 8px;
+    }
+    .modal-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-features li {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .modal-features li::before {
+      content: "✓";
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .modal-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: rgba(16, 185, 129, 0.95);
+      color: #03150f;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Back to Top */
+    .back-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(11, 18, 34, 0.88);
+      backdrop-filter: blur(12px);
+      color: var(--accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+    }
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .back-top:hover {
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-3px);
     }
 
     /* Footer */
     footer {
-      padding: 36px 0 44px;
+      padding: 38px 0 46px;
       border-top: 1px solid var(--border);
       text-align: center;
       color: var(--muted);
@@ -514,7 +1566,7 @@
     .socials {
       display: flex;
       justify-content: center;
-      gap: 22px;
+      gap: 20px;
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
@@ -522,11 +1574,11 @@
       color: var(--muted);
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.2s;
+      transition: color 0.2s ease;
     }
     .socials a:hover { color: var(--accent); }
 
-    /* Scroll Reveal with stagger */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -537,21 +1589,45 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 960px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .channels-grid { grid-template-columns: 1fr; }
+      .pillar-panel { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; padding: 24px; }
+    }
+
+    @media (max-width: 860px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 48px 0 36px;
+        padding: 44px 0 32px;
         text-align: center;
       }
-      .hero-desc, .ecg-wrap { margin-left: auto; margin-right: auto; }
+      .hero-desc, .ecg-monitor { margin-left: auto; margin-right: auto; }
+      .rotating-role { justify-content: center; }
       .cta-row { justify-content: center; }
       .nav-links { display: none; }
-      .btn { width: 100%; }
+      .menu-toggle { display: inline-flex; }
+      .content-hub { padding: 22px; }
+    }
+
+    @media (max-width: 540px) {
+      .metrics { grid-template-columns: 1fr; }
+      .hero .btn, .builder-box .btn { width: 100%; }
+      .bento { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
 
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="bioCanvas" aria-hidden="true"></canvas>
   <div class="bg-orbs">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -560,51 +1636,102 @@
   <div class="spotlight" id="spotlight"></div>
   <div class="grid-bg"></div>
 
+  <!-- Header -->
   <header>
     <div class="container nav">
-      <a href="#" class="brand"><span class="brand-dot"></span> Mohammed Behar</a>
-      <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#projets">Réalisations</a>
-        <a href="#stack">Technologies</a>
-        <a href="#contact">Contact</a>
+      <a href="#top" class="brand"><span class="brand-dot"></span> Mohammed Behar</a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#contenu" data-i18n="nav.content">Tech &amp; Santé</a>
+        <a href="#solutions" data-i18n="nav.solutions">Solutions Web</a>
+        <a href="#approche" data-i18n="nav.approach">Méthodologie</a>
+        <a href="#stack" data-i18n="nav.stack">Technologies</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile">
+    <div class="drawer-head">
+      <span class="brand"><span class="brand-dot"></span> Mohammed Behar</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#contenu" data-i18n="nav.content">Tech &amp; Santé</a>
+      <a href="#solutions" data-i18n="nav.solutions">Solutions Web</a>
+      <a href="#approche" data-i18n="nav.approach">Méthodologie</a>
+      <a href="#stack" data-i18n="nav.stack">Technologies</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <a href="https://wa.me/212691011087?text=Bonjour%20Mohammed%2C%20je%20souhaite%20discuter%20d%27une%20solution%20web." target="_blank" rel="noopener" class="btn btn-emerald" style="margin-top:auto;" data-i18n="hero.ctaWa">
+      Démarrer sur WhatsApp
+    </a>
+  </aside>
+
+  <main class="container" id="top">
     <!-- Hero -->
     <section class="hero" style="border-top: none;">
       <div class="reveal">
-        <div class="status-pill"><span class="pulse"></span> Disponible • Projets & Consultations</div>
-        <h1>Ingénieur d'État <br><span class="gradient">Tech & MedTech</span></h1>
-        <p class="hero-desc">
-          Conception d'architectures logicielles scalables, interopérabilité des données, Intelligence Artificielle et systèmes d'information sécurisés pour les entreprises et le secteur de la santé.
+        <div class="status-pill">
+          <span class="pulse"></span>
+          <span data-i18n="hero.status">Disponible • Conception, Développement &amp; Déploiement Web</span>
+        </div>
+        <h1>
+          <span data-i18n="hero.titleTop">Ingénieur d'État</span><br>
+          <span class="gradient">Tech &amp; MedTech</span>
+        </h1>
+
+        <div class="rotating-role" aria-live="polite">
+          <span>&gt;_</span>
+          <span id="roleText">Conception &amp; Développement de Sites Web Modernes</span>
+          <span class="role-cursor"></span>
+        </div>
+
+        <p class="hero-desc" data-i18n="hero.desc">
+          Développement de sites web, conception, déploiement et installation de solutions web complètes, sécurisées et évolutives — pour les entreprises, les professionnels et le secteur de la santé.
         </p>
 
-        <!-- Animated ECG / Bio-Tech Pulse Line -->
-        <div class="ecg-wrap" aria-hidden="true">
-          <svg viewBox="0 0 440 44" width="100%" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="ecgGrad" x1="0" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="50%" stop-color="#10b981" />
-                <stop offset="100%" stop-color="#818cf8" />
-              </linearGradient>
-            </defs>
-            <path class="ecg-path" d="M0 24 H90 L108 24 L118 8 L130 38 L142 14 L152 24 H240 L258 24 L268 10 L280 36 L292 16 L302 24 H440" stroke="url(#ecgGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <!-- Interactive Live ECG Monitor -->
+        <div class="ecg-monitor">
+          <div class="ecg-bar">
+            <div class="ecg-telemetry">
+              <span class="pulse" style="width:7px;height:7px;"></span>
+              <span id="ecgStatus">LIVE MEDTECH • 72 BPM</span>
+            </div>
+            <div class="ecg-controls">
+              <button type="button" class="ecg-mini-btn active" id="ecgModeBtn" data-i18n="hero.ecgBoost">Mode Focus</button>
+              <button type="button" class="ecg-mini-btn" id="ecgPauseBtn" data-i18n="hero.ecgPause">Pause</button>
+            </div>
+          </div>
+          <canvas id="ecgCanvas" height="52"></canvas>
         </div>
 
         <div class="cta-row">
-          <a href="https://wa.me/212691011087?text=Bonjour%20Mohammed%2C%20je%20souhaite%20discuter%20d%27un%20projet%20web%20ou%20d%27une%20consultation." target="_blank" class="btn btn-primary">
-            Démarrer sur WhatsApp
-          </a>
-          <a href="#projets" class="btn btn-ghost">Voir mes réalisations</a>
+          <a href="#contact" class="btn btn-primary" data-i18n="hero.ctaProject">Démarrer un projet</a>
+          <a href="#solutions" class="btn btn-ghost" data-i18n="hero.ctaSolutions">Découvrir mes solutions</a>
+          <a href="#contenu" class="btn btn-emerald" data-i18n="hero.ctaContent">Espace Tech &amp; Santé</a>
         </div>
       </div>
 
-      <div class="profile-card reveal">
+      <!-- 3D Tilt Profile Card -->
+      <div class="profile-card reveal" id="profileCard">
+        <span class="profile-badge-top">MEDTECH.DEV</span>
         <div class="avatar-ring">
           <img src="photo.jpg" alt="Mohammed Behar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="avatar-fallback" style="display:none;">MB</div>
@@ -612,8 +1739,26 @@
         <h2>Mohammed Behar</h2>
         <span class="handle">@behar.medtech</span>
         <div class="profile-meta">
-          <span>📍 Oujda / Berkane</span>
-          <span>🧬 Tech & Santé</span>
+          <span>📍 Oujda</span>
+          <span data-i18n="profile.tag1">🧬 Tech &amp; Santé</span>
+          <span data-i18n="profile.tag2">🌐 Solutions Web</span>
+        </div>
+        <div class="profile-socials">
+          <a class="icon-pill fb" href="https://web.facebook.com/profile.php?id=61597969013274" target="_blank" rel="noopener" title="Facebook — Mohammed Behar Tech & Santé" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg>
+          </a>
+          <a class="icon-pill wa" href="https://wa.me/212691011087?text=Bonjour%20Mohammed%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio." target="_blank" rel="noopener" title="WhatsApp — 06 91 01 10 87" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.17 1.4z"/></svg>
+          </a>
+          <a class="icon-pill ig" href="https://www.instagram.com/behar.medtech" target="_blank" rel="noopener" title="Instagram — @behar.medtech" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="icon-pill" href="https://www.linkedin.com/in/mohammed-behar-925758237" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+          </a>
+          <a class="icon-pill" href="https://github.com/Hawk7med" target="_blank" rel="noopener" title="GitHub — Hawk7med" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -621,195 +1766,1485 @@
     <!-- Value Strip -->
     <div class="metrics reveal">
       <div class="metric">
-        <strong>Architecture & Sécurité</strong>
-        <span>API REST, authentification JWT & bonnes pratiques</span>
+        <span class="metric-kicker">01 // WEB</span>
+        <strong data-i18n="metrics.m1Title">Sites &amp; Plateformes</strong>
+        <span data-i18n="metrics.m1Desc">Conception de sites modernes et applications web sur mesure</span>
       </div>
       <div class="metric">
-        <strong>Interopérabilité Santé</strong>
-        <span>Gestion hospitalière, inventaire & flux cliniques</span>
+        <span class="metric-kicker">02 // DEPLOY</span>
+        <strong data-i18n="metrics.m2Title">Installation Clé en Main</strong>
+        <span data-i18n="metrics.m2Desc">Déploiement serveur, hébergement, HTTPS, sécurité &amp; suivi</span>
       </div>
       <div class="metric">
-        <strong>Data & Automatisation</strong>
-        <span>Traitements fiables, reporting & aide à la décision</span>
+        <span class="metric-kicker">03 // MEDTECH</span>
+        <strong data-i18n="metrics.m3Title">Solutions Santé &amp; Data</strong>
+        <span data-i18n="metrics.m3Desc">Digitalisation médicale, interopérabilité &amp; automatisation</span>
+      </div>
+      <div class="metric">
+        <span class="metric-kicker">04 // ARCHITECTURE</span>
+        <strong data-i18n="metrics.m4Title">Performance &amp; Sécurité</strong>
+        <span data-i18n="metrics.m4Desc">APIs REST, bases de données robustes &amp; bonnes pratiques</span>
       </div>
     </div>
 
     <!-- Services -->
     <section id="services" class="reveal">
       <div class="sec-head">
-        <span class="sec-label">Services</span>
-        <h2 class="sec-title">Des solutions numériques fiables, évolutives et sécurisées</h2>
+        <div>
+          <span class="sec-label" data-i18n="services.label">Services</span>
+          <h2 class="sec-title" data-i18n="services.title">Conception, développement et installation de solutions web</h2>
+        </div>
       </div>
       <div class="bento">
-        <div class="card">
-          <div class="card-icon">💻</div>
-          <h3>Ingénierie Web & Applicative</h3>
-          <p>Conception d'applications web full-stack, tableaux de bord décisionnels, plateformes métier et APIs sécurisées prêtes pour la production.</p>
-          <div class="tags">
-            <span class="tag">Full-Stack</span>
-            <span class="tag">API REST</span>
-            <span class="tag">JWT / Sécurité</span>
+        <div class="card tilt-card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           </div>
-        </div>
-        <div class="card">
-          <div class="card-icon">🧬</div>
-          <h3>Santé Numérique & MedTech</h3>
-          <p>Digitalisation des processus hospitaliers et académiques, suivi de matériel médical, planification de blocs et automatisation de données.</p>
+          <h3 data-i18n="services.s1Title">Sites Web &amp; Applications Sur Mesure</h3>
+          <p data-i18n="services.s1Desc">Développement de sites professionnels, plateformes métier, tableaux de bord et APIs sécurisées adaptés à vos objectifs.</p>
           <div class="tags">
-            <span class="tag">Systèmes Hospitaliers</span>
-            <span class="tag">Data & IA</span>
+            <span class="tag">Sites Web</span>
+            <span class="tag">Full-Stack</span>
+            <span class="tag">API REST / JWT</span>
+          </div>
+          <button type="button" class="card-action" data-select-topic="web" data-i18n="services.cta">Demander ce service →</button>
+        </div>
+
+        <div class="card tilt-card">
+          <div class="card-icon emerald">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 data-i18n="services.s2Title">Solutions Numériques &amp; MedTech</h3>
+          <p data-i18n="services.s2Desc">Conception de systèmes web pour la santé et l'entreprise : gestion, suivi, automatisation de processus, Data et IA.</p>
+          <div class="tags">
+            <span class="tag">Santé Numérique</span>
+            <span class="tag">Data &amp; IA</span>
             <span class="tag">Automatisation</span>
           </div>
+          <button type="button" class="card-action" data-select-topic="medtech" data-i18n="services.cta">Demander ce service →</button>
         </div>
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3>Consultation & Audit Technique</h3>
-          <p>Accompagnement sur le choix d'architecture, la modélisation de bases de données, l'optimisation des performances et le déploiement.</p>
-          <div class="tags">
-            <span class="tag">Architecture</span>
-            <span class="tag">Bases de données</span>
-            <span class="tag">DevOps</span>
+
+        <div class="card tilt-card">
+          <div class="card-icon indigo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           </div>
+          <h3 data-i18n="services.s3Title">Installation, Déploiement &amp; Conseil</h3>
+          <p data-i18n="services.s3Desc">Installation complète de vos solutions web, configuration serveurs/hébergement, sécurisation, optimisation et audit technique.</p>
+          <div class="tags">
+            <span class="tag">Déploiement</span>
+            <span class="tag">Hébergement / Linux</span>
+            <span class="tag">Audit Technique</span>
+          </div>
+          <button type="button" class="card-action" data-select-topic="audit" data-i18n="services.cta">Demander ce service →</button>
         </div>
       </div>
     </section>
 
-    <!-- Projets -->
-    <section id="projets" class="reveal">
+    <!-- Tech & Santé Hub -->
+    <section id="contenu" class="reveal">
       <div class="sec-head">
-        <span class="sec-label">Réalisations</span>
-        <h2 class="sec-title">Projets & Expériences Clés</h2>
+        <div>
+          <span class="sec-label" data-i18n="content.label">Espace Tech &amp; Santé</span>
+          <h2 class="sec-title" data-i18n="content.title">Mohammed Behar Tech &amp; Santé</h2>
+          <p class="sec-sub" data-i18n="content.sub">Un espace d'échange, de veille et de partage pratique autour de l'informatique, des études de médecine et de la santé en général.</p>
+        </div>
       </div>
-      <div class="bento">
-        <div class="card">
-          <h3>Gestion de Matériel Médical</h3>
-          <p>Système web complet (traçabilité d'inventaire, reporting avancé, tableaux de bord et authentification sécurisée) conçu pour la Faculté de Médecine d'Oujda.</p>
-          <div class="tags">
-            <span class="tag">Spring Boot</span>
-            <span class="tag">Angular</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">JWT</span>
+
+      <div class="content-hub">
+        <div class="hub-top">
+          <div class="hub-badge">
+            <span class="pulse" style="background:#60a5fa;"></span>
+            <span data-i18n="content.badge">Partage &amp; Ressources • IT, Études de Médecine &amp; Santé</span>
           </div>
         </div>
-        <div class="card">
-          <h3>Planification de Salles d'Opération</h3>
-          <p>Application développée au CHU Mohammed VI d'Oujda pour optimiser l'ordonnancement et la planification des interventions chirurgicales.</p>
+
+        <!-- Interactive Pillars -->
+        <div class="pillar-tabs" role="tablist">
+          <button type="button" class="pillar-tab active" data-pillar="it" role="tab" aria-selected="true">
+            <span>💻</span> <span data-i18n="content.tabIt">Informatique &amp; IA</span>
+          </button>
+          <button type="button" class="pillar-tab" data-pillar="med" role="tab" aria-selected="false">
+            <span>🩺</span> <span data-i18n="content.tabMed">Études de Médecine</span>
+          </button>
+          <button type="button" class="pillar-tab" data-pillar="health" role="tab" aria-selected="false">
+            <span>🧬</span> <span data-i18n="content.tabHealth">Santé &amp; Prévention</span>
+          </button>
+        </div>
+
+        <div class="pillar-panel" id="pillarPanel">
+          <div>
+            <h3 id="pillarTitle">Informatique, Outils Numériques &amp; IA Pratique</h3>
+            <p id="pillarDesc">Partage de conseils pratiques sur le web, les outils numériques, l'intelligence artificielle et les technologies utiles au quotidien.</p>
+          </div>
+          <ul class="pillar-bullets" id="pillarBullets">
+            <li>Bonnes pratiques web, architectures modernes &amp; sécurité</li>
+            <li>Outils IA &amp; productivité pour étudiants et professionnels</li>
+            <li>Veille sur les innovations numériques et MedTech</li>
+          </ul>
+        </div>
+
+        <!-- Direct Channels -->
+        <div class="channels-grid">
+          <a class="channel-card fb" href="https://web.facebook.com/profile.php?id=61597969013274" target="_blank" rel="noopener">
+            <div class="channel-head">
+              <div class="channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg>
+              </div>
+              <span class="channel-tag">Facebook</span>
+            </div>
+            <strong>Mohammed Behar Tech &amp; Santé</strong>
+            <p data-i18n="content.fbDesc">Publications, guides et partages réguliers autour de l'IT, des études de médecine et de la santé générale.</p>
+            <span class="channel-cta" data-i18n="content.fbCta">Rejoindre sur Facebook →</span>
+          </a>
+
+          <a class="channel-card wa" href="https://wa.me/212691011087?text=Bonjour%20Mohammed%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20de%20Tech%20%26%20Sant%C3%A9%20ou%20d%27un%20besoin%20web." target="_blank" rel="noopener">
+            <div class="channel-head">
+              <div class="channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.17 1.4z"/></svg>
+              </div>
+              <span class="channel-tag">WhatsApp</span>
+            </div>
+            <strong data-i18n="content.waTitle">Échanges Directs</strong>
+            <p data-i18n="content.waDesc">Un canal direct pour poser vos questions IT, santé numérique ou discuter de votre projet web.</p>
+            <span class="channel-cta" data-i18n="content.waCta">Écrire sur WhatsApp →</span>
+          </a>
+
+          <a class="channel-card ig" href="https://www.instagram.com/behar.medtech" target="_blank" rel="noopener">
+            <div class="channel-head">
+              <div class="channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </div>
+              <span class="channel-tag">Instagram</span>
+            </div>
+            <strong>@behar.medtech</strong>
+            <p data-i18n="content.igDesc">Actualités Tech &amp; MedTech, astuces informatiques et partages visuels sur l'innovation en santé.</p>
+            <span class="channel-cta" data-i18n="content.igCta">Voir sur Instagram →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- General Web Solutions (no specific client/institution projects) -->
+    <section id="solutions" class="reveal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-label" data-i18n="solutions.label">Domaines d'Intervention</span>
+          <h2 class="sec-title" data-i18n="solutions.title">Types de Sites &amp; Solutions Web Développés</h2>
+          <p class="sec-sub" data-i18n="solutions.sub">Cliquez sur une catégorie pour découvrir l'architecture, les fonctionnalités et la mise en place assurées.</p>
+        </div>
+        <div class="filter-bar" id="projectFilters">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="solutions.filterAll">Toutes (4)</button>
+          <button type="button" class="filter-btn" data-filter="web" data-i18n="solutions.filterWeb">Sites &amp; Apps Web (2)</button>
+          <button type="button" class="filter-btn" data-filter="medtech" data-i18n="solutions.filterMed">MedTech &amp; Santé (1)</button>
+          <button type="button" class="filter-btn" data-filter="infra" data-i18n="solutions.filterInfra">Installation &amp; Infra (1)</button>
+        </div>
+      </div>
+
+      <div class="bento" id="projectsGrid">
+        <article class="card project-card tilt-card" data-category="web" data-project-id="sites" tabindex="0" role="button">
+          <div class="project-top">
+            <span class="project-cat web">Sites Web</span>
+            <span class="project-org" data-i18n="solutions.s1Tag">Vitrine &amp; Sur Mesure</span>
+          </div>
+          <h3 data-i18n="solutions.s1Title">Sites Web Professionnels &amp; Institutionnels</h3>
+          <p data-i18n="solutions.s1Short">Conception de sites vitrines modernes, rapides, responsives et optimisés pour renforcer votre présence digitale.</p>
           <div class="tags">
-            <span class="tag">PHP</span>
             <span class="tag">HTML5 / CSS3</span>
             <span class="tag">JavaScript</span>
-            <span class="tag">MySQL</span>
+            <span class="tag">React</span>
+            <span class="tag">TailwindCSS</span>
           </div>
-        </div>
-        <div class="card">
-          <h3>Réseau Social Académique EHEI</h3>
-          <p>Plateforme collaborative pour étudiants, lauréats et administration : gestion de publications, offres d'emploi et API RESTful complète.</p>
+          <span class="card-action" data-i18n="solutions.inspect">Voir les détails →</span>
+        </article>
+
+        <article class="card project-card tilt-card" data-category="web" data-project-id="webapps" tabindex="0" role="button">
+          <div class="project-top">
+            <span class="project-cat web">Full-Stack</span>
+            <span class="project-org" data-i18n="solutions.s2Tag">Plateformes Métier</span>
+          </div>
+          <h3 data-i18n="solutions.s2Title">Applications Web &amp; Portails de Gestion</h3>
+          <p data-i18n="solutions.s2Short">Développement de plateformes collaboratives, outils de gestion interne, tableaux de bord et APIs REST sécurisées.</p>
           <div class="tags">
             <span class="tag">Spring Boot</span>
+            <span class="tag">Laravel</span>
             <span class="tag">Angular</span>
             <span class="tag">MySQL</span>
-            <span class="tag">REST API</span>
           </div>
-        </div>
-        <div class="card">
-          <h3>Plateforme de Gestion Syndic</h3>
-          <p>Application web responsive réalisée en freelance pour la gestion des paiements immobiliers, facturation automatisée et suivi des échéances.</p>
+          <span class="card-action" data-i18n="solutions.inspect">Voir les détails →</span>
+        </article>
+
+        <article class="card project-card tilt-card" data-category="medtech" data-project-id="medsolutions" tabindex="0" role="button">
+          <div class="project-top">
+            <span class="project-cat">MedTech</span>
+            <span class="project-org" data-i18n="solutions.s3Tag">Secteur Santé</span>
+          </div>
+          <h3 data-i18n="solutions.s3Title">Solutions Web pour la Santé &amp; Data</h3>
+          <p data-i18n="solutions.s3Short">Conception d'outils de suivi, planification, traçabilité, tableaux de bord décisionnels et automatisation pour le milieu médical.</p>
           <div class="tags">
-            <span class="tag">Laravel</span>
-            <span class="tag">Bootstrap</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Python</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Intelligence Artificielle</span>
+          </div>
+          <span class="card-action" data-i18n="solutions.inspect">Voir les détails →</span>
+        </article>
+
+        <article class="card project-card tilt-card" data-category="infra" data-project-id="install" tabindex="0" role="button">
+          <div class="project-top">
+            <span class="project-cat infra">Déploiement</span>
+            <span class="project-org" data-i18n="solutions.s4Tag">Mise en Production</span>
+          </div>
+          <h3 data-i18n="solutions.s4Title">Installation, Hébergement &amp; Sécurisation Web</h3>
+          <p data-i18n="solutions.s4Short">Installation clé en main de solutions web, configuration serveurs Linux/Docker, noms de domaine, SSL et maintenance.</p>
+          <div class="tags">
+            <span class="tag">Docker</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Git</span>
             <span class="tag">MySQL</span>
           </div>
+          <span class="card-action" data-i18n="solutions.inspect">Voir les détails →</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Methodology & End-to-End Approach Timeline (without dates or specific projects) -->
+    <section id="approche" class="reveal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-label" data-i18n="approach.label">Méthodologie</span>
+          <h2 class="sec-title" data-i18n="approach.title">De la Conception à l'Installation Complète</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-head">
+            <h3 data-i18n="approach.t1Title">Analyse des Besoins &amp; Architecture</h3>
+            <span class="tl-badge" data-i18n="approach.t1Badge">Étape 01</span>
+          </div>
+          <div class="tl-org" data-i18n="approach.t1Sub">Cadrage fonctionnel, modélisation &amp; choix techniques</div>
+          <p data-i18n="approach.t1Desc">Définition claire de vos objectifs, conception de la structure des données et sélection d'une architecture web fiable et évolutive.</p>
+        </div>
+
+        <div class="tl-item emerald">
+          <span class="tl-dot"></span>
+          <div class="tl-head">
+            <h3 data-i18n="approach.t2Title">Développement Web &amp; Intégration</h3>
+            <span class="tl-badge" data-i18n="approach.t2Badge">Étape 02</span>
+          </div>
+          <div class="tl-org" data-i18n="approach.t2Sub">Interfaces modernes, back-end robuste &amp; sécurité</div>
+          <p data-i18n="approach.t2Desc">Développement du site ou de la plateforme web avec design responsive, APIs sécurisées, performances soignées et compatibilité mobile.</p>
+        </div>
+
+        <div class="tl-item indigo">
+          <span class="tl-dot"></span>
+          <div class="tl-head">
+            <h3 data-i18n="approach.t3Title">Installation, Déploiement &amp; Mise en Ligne</h3>
+            <span class="tl-badge" data-i18n="approach.t3Badge">Étape 03</span>
+          </div>
+          <div class="tl-org" data-i18n="approach.t3Sub">Configuration serveur, hébergement, HTTPS &amp; tests</div>
+          <p data-i18n="approach.t3Desc">Mise en production complète de la solution web : paramétrage de l'hébergement, certificats SSL, sauvegardes et vérifications de sécurité.</p>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-head">
+            <h3 data-i18n="approach.t4Title">Accompagnement, Évolution &amp; Support</h3>
+            <span class="tl-badge" data-i18n="approach.t4Badge">Étape 04</span>
+          </div>
+          <div class="tl-org" data-i18n="approach.t4Sub">Prise en main, maintenance &amp; amélioration continue</div>
+          <p data-i18n="approach.t4Desc">Formation rapide à l'utilisation, suivi technique après installation et ajout progressif de nouvelles fonctionnalités selon votre croissance.</p>
         </div>
       </div>
     </section>
 
-    <!-- Stack (All technologies equal weight) -->
+    <!-- Interactive Tech Stack Explorer -->
     <section id="stack" class="reveal">
       <div class="sec-head">
-        <span class="sec-label">Écosystème Technique</span>
-        <h2 class="sec-title">Langages, Frameworks, Bases de données & Outils</h2>
+        <div>
+          <span class="sec-label" data-i18n="stack.label">Écosystème Technique</span>
+          <h2 class="sec-title" data-i18n="stack.title">Langages, Frameworks, Bases de données &amp; Outils</h2>
+          <p class="sec-sub" data-i18n="stack.sub">Filtrez par catégorie ou cliquez sur une technologie pour voir les types de solutions associés.</p>
+        </div>
+        <div class="filter-bar" id="stackFilters">
+          <button type="button" class="filter-btn active" data-stack-cat="all" data-i18n="stack.all">Toutes (25)</button>
+          <button type="button" class="filter-btn" data-stack-cat="backend">Backend</button>
+          <button type="button" class="filter-btn" data-stack-cat="frontend" data-i18n="stack.front">Frontend &amp; Mobile</button>
+          <button type="button" class="filter-btn" data-stack-cat="db" data-i18n="stack.db">Bases de données</button>
+          <button type="button" class="filter-btn" data-stack-cat="data" data-i18n="stack.data">Data, IA &amp; DevOps</button>
+        </div>
       </div>
+
       <div class="card">
-        <div class="tags" style="margin-top: 0;">
-          <span class="tag">Java / JEE</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag">Spring MVC</span>
-          <span class="tag">PHP</span>
-          <span class="tag">Laravel</span>
-          <span class="tag">Symfony</span>
-          <span class="tag">Python</span>
-          <span class="tag">C / C++</span>
-          <span class="tag">C# / .NET</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">HTML5 / CSS3</span>
-          <span class="tag">Angular</span>
-          <span class="tag">React</span>
-          <span class="tag">React Native</span>
-          <span class="tag">Bootstrap</span>
-          <span class="tag">TailwindCSS</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">MongoDB (NoSQL)</span>
-          <span class="tag">Docker</span>
-          <span class="tag">Git</span>
-          <span class="tag">Linux</span>
-          <span class="tag">Intelligence Artificielle</span>
-          <span class="tag">Data Science</span>
+        <div class="tags" style="margin-top: 0;" id="stackTags">
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="Java / JEE">Java / JEE</button>
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="Spring Boot">Spring Boot</button>
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="Spring MVC">Spring MVC</button>
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="PHP">PHP</button>
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="Laravel">Laravel</button>
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="Symfony">Symfony</button>
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="Python">Python</button>
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="C / C++">C / C++</button>
+          <button type="button" class="tag stack-pill" data-cat="backend" data-tech="C# / .NET">C# / .NET</button>
+          <button type="button" class="tag stack-pill" data-cat="frontend" data-tech="JavaScript">JavaScript</button>
+          <button type="button" class="tag stack-pill" data-cat="frontend" data-tech="TypeScript">TypeScript</button>
+          <button type="button" class="tag stack-pill" data-cat="frontend" data-tech="HTML5 / CSS3">HTML5 / CSS3</button>
+          <button type="button" class="tag stack-pill" data-cat="frontend" data-tech="Angular">Angular</button>
+          <button type="button" class="tag stack-pill" data-cat="frontend" data-tech="React">React</button>
+          <button type="button" class="tag stack-pill" data-cat="frontend" data-tech="React Native">React Native</button>
+          <button type="button" class="tag stack-pill" data-cat="frontend" data-tech="Bootstrap">Bootstrap</button>
+          <button type="button" class="tag stack-pill" data-cat="frontend" data-tech="TailwindCSS">TailwindCSS</button>
+          <button type="button" class="tag stack-pill" data-cat="db" data-tech="MySQL">MySQL</button>
+          <button type="button" class="tag stack-pill" data-cat="db" data-tech="PostgreSQL">PostgreSQL</button>
+          <button type="button" class="tag stack-pill" data-cat="db" data-tech="MongoDB (NoSQL)">MongoDB (NoSQL)</button>
+          <button type="button" class="tag stack-pill" data-cat="data" data-tech="Docker">Docker</button>
+          <button type="button" class="tag stack-pill" data-cat="data" data-tech="Git">Git</button>
+          <button type="button" class="tag stack-pill" data-cat="data" data-tech="Linux">Linux</button>
+          <button type="button" class="tag stack-pill" data-cat="data" data-tech="Intelligence Artificielle">Intelligence Artificielle</button>
+          <button type="button" class="tag stack-pill" data-cat="data" data-tech="Data Science">Data Science</button>
+        </div>
+
+        <div class="stack-match-bar" id="stackMatchBar">
+          <span id="stackMatchText"></span>
+          <div class="stack-match-links" id="stackMatchLinks"></div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- Interactive Contact & Inquiry Builder -->
     <section id="contact" class="reveal">
-      <div class="cta-banner">
-        <h2>Un projet digital ou une consultation technique ?</h2>
-        <p>Échangeons directement sur WhatsApp ou par e-mail pour analyser vos besoins, sécuriser votre architecture et construire une solution performante.</p>
-        <div class="cta-row">
-          <a href="https://wa.me/212691011087?text=Bonjour%20Mohammed%2C%20je%20souhaite%20un%20devis%20ou%20une%20consultation." target="_blank" class="btn btn-primary">
-            WhatsApp : 06 91 01 10 87
-          </a>
-          <a href="mailto:Mohammed.behar@ump.ac.ma" class="btn btn-ghost">
-            Mohammed.behar@ump.ac.ma
-          </a>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="sec-label" data-i18n="contact.label">Contact Direct</span>
+          <h2 data-i18n="contact.title">Besoin d'un site web, d'une solution sur mesure ou d'un accompagnement ?</h2>
+          <p data-i18n="contact.desc">Composez votre message en quelques secondes à droite et envoyez-le directement sur WhatsApp ou par e-mail, ou copiez mes coordonnées en un clic.</p>
+
+          <div class="quick-copy-list">
+            <div class="copy-row">
+              <div class="copy-row-meta">
+                <span class="copy-row-label">WhatsApp / Téléphone</span>
+                <span class="copy-row-val">+212 6 91 01 10 87</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="06 91 01 10 87" data-i18n="contact.copy">Copier</button>
+            </div>
+            <div class="copy-row">
+              <div class="copy-row-meta">
+                <span class="copy-row-label">Email</span>
+                <span class="copy-row-val">Mohammed.behar@ump.ac.ma</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="Mohammed.behar@ump.ac.ma" data-i18n="contact.copy">Copier</button>
+            </div>
+            <div class="copy-row">
+              <div class="copy-row-meta">
+                <span class="copy-row-label">Facebook</span>
+                <span class="copy-row-val">Mohammed Behar Tech &amp; Santé</span>
+              </div>
+              <a href="https://web.facebook.com/profile.php?id=61597969013274" target="_blank" rel="noopener" class="copy-btn" style="text-decoration:none;" data-i18n="contact.open">Ouvrir</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-box">
+          <div>
+            <span class="builder-label" data-i18n="contact.topicLabel">1. Choisissez votre besoin</span>
+            <div class="topic-chips" id="topicChips">
+              <button type="button" class="topic-chip active" data-topic="web" data-i18n="contact.topicWeb">Site / Solution Web</button>
+              <button type="button" class="topic-chip" data-topic="medtech" data-i18n="contact.topicMed">Solution MedTech</button>
+              <button type="button" class="topic-chip" data-topic="install" data-i18n="contact.topicInstall">Installation &amp; Déploiement</button>
+              <button type="button" class="topic-chip" data-topic="audit" data-i18n="contact.topicAudit">Consultation / Audit</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="builder-label" for="visitorName" data-i18n="contact.nameLabel">2. Votre nom (optionnel)</label>
+            <input type="text" id="visitorName" class="field-input" placeholder="Ex : Dr. Karim / Youssef" data-i18n-placeholder="contact.namePh" />
+          </div>
+
+          <div>
+            <label class="builder-label" for="visitorNote" data-i18n="contact.noteLabel">3. Détails rapides</label>
+            <textarea id="visitorNote" class="field-input" placeholder="Décrivez brièvement votre besoin ou idée..." data-i18n-placeholder="contact.notePh"></textarea>
+          </div>
+
+          <div class="preview-box">
+            <strong data-i18n="contact.previewTitle">Aperçu du message</strong>
+            <span id="messagePreview"></span>
+          </div>
+
+          <div class="cta-row">
+            <a id="sendWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-emerald" style="flex:1;" data-i18n="contact.sendWa">
+              Envoyer sur WhatsApp
+            </a>
+            <a id="sendMailBtn" href="#" class="btn btn-ghost" style="flex:1;" data-i18n="contact.sendMail">
+              Envoyer par E-mail
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="socials">
-        <a href="https://www.instagram.com/behar.medtech" target="_blank">Instagram</a>
-        <a href="https://www.linkedin.com/in/mohammed-behar-925758237" target="_blank">LinkedIn</a>
-        <a href="https://github.com/Hawk7med" target="_blank">GitHub</a>
+        <a href="https://web.facebook.com/profile.php?id=61597969013274" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://wa.me/212691011087" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/behar.medtech" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/mohammed-behar-925758237" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Hawk7med" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:Mohammed.behar@ump.ac.ma">Email</a>
       </div>
-      <p>© 2026 Mohammed Behar — Ingénieur d'État • Maroc</p>
+      <p data-i18n="footer.copy">© 2026 Mohammed Behar — Ingénieur d'État • Tech &amp; MedTech • Maroc</p>
     </div>
   </footer>
 
+  <!-- Solution Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="project-cat" id="modalCat">Web</span>
+          <h3 id="modalTitle">Titre de la solution</h3>
+          <div class="modal-org" id="modalOrg">Domaine</div>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Fermer">×</button>
+      </div>
+      <p id="modalSummary" style="color:var(--text-soft);font-size:0.95rem;"></p>
+
+      <div class="modal-section-title" data-i18n="modal.features">Ce qui est inclus</div>
+      <ul class="modal-features" id="modalFeatures"></ul>
+
+      <div class="modal-section-title" data-i18n="modal.stack">Technologies mobilisées</div>
+      <div class="tags" id="modalTags" style="margin-top:0;"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="modalCloseBtn" data-i18n="modal.close">Fermer</button>
+        <button type="button" class="btn btn-primary" id="modalDiscussBtn" data-i18n="modal.discuss">Discuter de ce besoin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top & Toast -->
+  <button type="button" class="back-top" id="backTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    // Scroll reveal animation
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+    /* =======================
+       1. I18N DATA (FR / EN)
+    ======================== */
+    const I18N = {
+      fr: {
+        pageTitle: "Mohammed Behar — Ingénieur d'État • Tech & MedTech",
+        "nav.services": "Services",
+        "nav.content": "Tech & Santé",
+        "nav.solutions": "Solutions Web",
+        "nav.approach": "Méthodologie",
+        "nav.stack": "Technologies",
+        "nav.contact": "Contact",
+        "hero.status": "Disponible • Conception, Développement & Déploiement Web",
+        "hero.titleTop": "Ingénieur d'État",
+        "hero.desc": "Développement de sites web, conception, déploiement et installation de solutions web complètes, sécurisées et évolutives — pour les entreprises, les professionnels et le secteur de la santé.",
+        "hero.ecgBoost": "Mode Focus",
+        "hero.ecgCalm": "Mode Repos",
+        "hero.ecgPause": "Pause",
+        "hero.ecgPlay": "Play",
+        "hero.ctaProject": "Démarrer un projet",
+        "hero.ctaSolutions": "Découvrir mes solutions",
+        "hero.ctaContent": "Espace Tech & Santé",
+        "hero.ctaWa": "Démarrer sur WhatsApp",
+        "profile.tag1": "🧬 Tech & Santé",
+        "profile.tag2": "🌐 Solutions Web",
+        "metrics.m1Title": "Sites & Plateformes",
+        "metrics.m1Desc": "Conception de sites modernes et applications web sur mesure",
+        "metrics.m2Title": "Installation Clé en Main",
+        "metrics.m2Desc": "Déploiement serveur, hébergement, HTTPS, sécurité & suivi",
+        "metrics.m3Title": "Solutions Santé & Data",
+        "metrics.m3Desc": "Digitalisation médicale, interopérabilité & automatisation",
+        "metrics.m4Title": "Performance & Sécurité",
+        "metrics.m4Desc": "APIs REST, bases de données robustes & bonnes pratiques",
+        "services.label": "Services",
+        "services.title": "Conception, développement et installation de solutions web",
+        "services.s1Title": "Sites Web & Applications Sur Mesure",
+        "services.s1Desc": "Développement de sites professionnels, plateformes métier, tableaux de bord et APIs sécurisées adaptés à vos objectifs.",
+        "services.s2Title": "Solutions Numériques & MedTech",
+        "services.s2Desc": "Conception de systèmes web pour la santé et l'entreprise : gestion, suivi, automatisation de processus, Data et IA.",
+        "services.s3Title": "Installation, Déploiement & Conseil",
+        "services.s3Desc": "Installation complète de vos solutions web, configuration serveurs/hébergement, sécurisation, optimisation et audit technique.",
+        "services.cta": "Demander ce service →",
+        "content.label": "Espace Tech & Santé",
+        "content.title": "Mohammed Behar Tech & Santé",
+        "content.sub": "Un espace d'échange, de veille et de partage pratique autour de l'informatique, des études de médecine et de la santé en général.",
+        "content.badge": "Partage & Ressources • IT, Études de Médecine & Santé",
+        "content.tabIt": "Informatique & IA",
+        "content.tabMed": "Études de Médecine",
+        "content.tabHealth": "Santé & Prévention",
+        "content.fbDesc": "Publications, guides et partages réguliers autour de l'IT, des études de médecine et de la santé générale.",
+        "content.fbCta": "Rejoindre sur Facebook →",
+        "content.waTitle": "Échanges Directs",
+        "content.waDesc": "Un canal direct pour poser vos questions IT, santé numérique ou discuter de votre projet web.",
+        "content.waCta": "Écrire sur WhatsApp →",
+        "content.igDesc": "Actualités Tech & MedTech, astuces informatiques et partages visuels sur l'innovation en santé.",
+        "content.igCta": "Voir sur Instagram →",
+        "solutions.label": "Domaines d'Intervention",
+        "solutions.title": "Types de Sites & Solutions Web Développés",
+        "solutions.sub": "Cliquez sur une catégorie pour découvrir l'architecture, les fonctionnalités et la mise en place assurées.",
+        "solutions.filterAll": "Toutes (4)",
+        "solutions.filterWeb": "Sites & Apps Web (2)",
+        "solutions.filterMed": "MedTech & Santé (1)",
+        "solutions.filterInfra": "Installation & Infra (1)",
+        "solutions.s1Tag": "Vitrine & Sur Mesure",
+        "solutions.s1Title": "Sites Web Professionnels & Institutionnels",
+        "solutions.s1Short": "Conception de sites vitrines modernes, rapides, responsives et optimisés pour renforcer votre présence digitale.",
+        "solutions.s2Tag": "Plateformes Métier",
+        "solutions.s2Title": "Applications Web & Portails de Gestion",
+        "solutions.s2Short": "Développement de plateformes collaboratives, outils de gestion interne, tableaux de bord et APIs REST sécurisées.",
+        "solutions.s3Tag": "Secteur Santé",
+        "solutions.s3Title": "Solutions Web pour la Santé & Data",
+        "solutions.s3Short": "Conception d'outils de suivi, planification, traçabilité, tableaux de bord décisionnels et automatisation pour le milieu médical.",
+        "solutions.s4Tag": "Mise en Production",
+        "solutions.s4Title": "Installation, Hébergement & Sécurisation Web",
+        "solutions.s4Short": "Installation clé en main de solutions web, configuration serveurs Linux/Docker, noms de domaine, SSL et maintenance.",
+        "solutions.inspect": "Voir les détails →",
+        "approach.label": "Méthodologie",
+        "approach.title": "De la Conception à l'Installation Complète",
+        "approach.t1Title": "Analyse des Besoins & Architecture",
+        "approach.t1Badge": "Étape 01",
+        "approach.t1Sub": "Cadrage fonctionnel, modélisation & choix techniques",
+        "approach.t1Desc": "Définition claire de vos objectifs, conception de la structure des données et sélection d'une architecture web fiable et évolutive.",
+        "approach.t2Title": "Développement Web & Intégration",
+        "approach.t2Badge": "Étape 02",
+        "approach.t2Sub": "Interfaces modernes, back-end robuste & sécurité",
+        "approach.t2Desc": "Développement du site ou de la plateforme web avec design responsive, APIs sécurisées, performances soignées et compatibilité mobile.",
+        "approach.t3Title": "Installation, Déploiement & Mise en Ligne",
+        "approach.t3Badge": "Étape 03",
+        "approach.t3Sub": "Configuration serveur, hébergement, HTTPS & tests",
+        "approach.t3Desc": "Mise en production complète de la solution web : paramétrage de l'hébergement, certificats SSL, sauvegardes et vérifications de sécurité.",
+        "approach.t4Title": "Accompagnement, Évolution & Support",
+        "approach.t4Badge": "Étape 04",
+        "approach.t4Sub": "Prise en main, maintenance & amélioration continue",
+        "approach.t4Desc": "Formation rapide à l'utilisation, suivi technique après installation et ajout progressif de nouvelles fonctionnalités selon votre croissance.",
+        "stack.label": "Écosystème Technique",
+        "stack.title": "Langages, Frameworks, Bases de données & Outils",
+        "stack.sub": "Filtrez par catégorie ou cliquez sur une technologie pour voir les types de solutions associés.",
+        "stack.all": "Toutes (25)",
+        "stack.front": "Frontend & Mobile",
+        "stack.db": "Bases de données",
+        "stack.data": "Data, IA & DevOps",
+        "contact.label": "Contact Direct",
+        "contact.title": "Besoin d'un site web, d'une solution sur mesure ou d'un accompagnement ?",
+        "contact.desc": "Composez votre message en quelques secondes à droite et envoyez-le directement sur WhatsApp ou par e-mail, ou copiez mes coordonnées en un clic.",
+        "contact.copy": "Copier",
+        "contact.open": "Ouvrir",
+        "contact.topicLabel": "1. Choisissez votre besoin",
+        "contact.topicWeb": "Site / Solution Web",
+        "contact.topicMed": "Solution MedTech",
+        "contact.topicInstall": "Installation & Déploiement",
+        "contact.topicAudit": "Consultation / Audit",
+        "contact.nameLabel": "2. Votre nom (optionnel)",
+        "contact.namePh": "Ex : Dr. Karim / Youssef",
+        "contact.noteLabel": "3. Détails rapides",
+        "contact.notePh": "Décrivez brièvement votre besoin ou idée...",
+        "contact.previewTitle": "Aperçu du message",
+        "contact.sendWa": "Envoyer sur WhatsApp",
+        "contact.sendMail": "Envoyer par E-mail",
+        "modal.features": "Ce qui est inclus",
+        "modal.stack": "Technologies mobilisées",
+        "modal.close": "Fermer",
+        "modal.discuss": "Discuter de ce besoin",
+        "footer.copy": "© 2026 Mohammed Behar — Ingénieur d'État • Tech & MedTech • Maroc",
+        copied: "Copié dans le presse-papiers !"
+      },
+      en: {
+        pageTitle: "Mohammed Behar — State Engineer • Tech & MedTech",
+        "nav.services": "Services",
+        "nav.content": "Tech & Health",
+        "nav.solutions": "Web Solutions",
+        "nav.approach": "Process",
+        "nav.stack": "Tech Stack",
+        "nav.contact": "Contact",
+        "hero.status": "Available • Web Design, Development & Deployment",
+        "hero.titleTop": "State Engineer",
+        "hero.desc": "Website development, design, deployment, and full installation of reliable, secure, and scalable web solutions — for businesses, professionals, and the healthcare sector.",
+        "hero.ecgBoost": "Focus Mode",
+        "hero.ecgCalm": "Rest Mode",
+        "hero.ecgPause": "Pause",
+        "hero.ecgPlay": "Play",
+        "hero.ctaProject": "Start a Project",
+        "hero.ctaSolutions": "Explore Solutions",
+        "hero.ctaContent": "Tech & Health Hub",
+        "hero.ctaWa": "Chat on WhatsApp",
+        "profile.tag1": "🧬 Tech & Health",
+        "profile.tag2": "🌐 Web Solutions",
+        "metrics.m1Title": "Websites & Platforms",
+        "metrics.m1Desc": "Modern websites and custom web applications built end-to-end",
+        "metrics.m2Title": "Turnkey Installation",
+        "metrics.m2Desc": "Server setup, hosting, HTTPS security, deployment & support",
+        "metrics.m3Title": "Health & Data Systems",
+        "metrics.m3Desc": "Healthcare digitization, interoperability & automation",
+        "metrics.m4Title": "Speed & Security",
+        "metrics.m4Desc": "REST APIs, solid databases & clean engineering standards",
+        "services.label": "Services",
+        "services.title": "Designing, building, and installing complete web solutions",
+        "services.s1Title": "Websites & Custom Web Applications",
+        "services.s1Desc": "Development of modern business websites, tailored management platforms, dashboards, and secure APIs.",
+        "services.s2Title": "Digital Solutions & MedTech",
+        "services.s2Desc": "Web systems for healthcare and organizations: workflow digitization, tracking, automation, Data, and AI.",
+        "services.s3Title": "Installation, Deployment & Consulting",
+        "services.s3Desc": "Full installation of your web solutions, hosting and server configuration, security hardening, and technical audits.",
+        "services.cta": "Request this service →",
+        "content.label": "Tech & Health Hub",
+        "content.title": "Mohammed Behar Tech & Santé",
+        "content.sub": "A space for practical sharing, insights, and discussions around Information Technology, medical studies, and general health.",
+        "content.badge": "Sharing & Resources • IT, Medical Studies & Health",
+        "content.tabIt": "IT & Applied AI",
+        "content.tabMed": "Medical Studies",
+        "content.tabHealth": "General Health",
+        "content.fbDesc": "Regular posts, guides, and practical sharing on IT, medical studies, and general health.",
+        "content.fbCta": "Join on Facebook →",
+        "content.waTitle": "Direct Exchange",
+        "content.waDesc": "A direct channel for IT questions, digital health topics, or discussing your web project.",
+        "content.waCta": "Message on WhatsApp →",
+        "content.igDesc": "Tech & MedTech updates, IT tips, and visual highlights on digital health innovation.",
+        "content.igCta": "View on Instagram →",
+        "solutions.label": "What I Build",
+        "solutions.title": "Websites & Web Solutions I Design and Install",
+        "solutions.sub": "Click any category to see the architecture, features, and turnkey deployment included.",
+        "solutions.filterAll": "All (4)",
+        "solutions.filterWeb": "Sites & Web Apps (2)",
+        "solutions.filterMed": "MedTech & Health (1)",
+        "solutions.filterInfra": "Installation & Infra (1)",
+        "solutions.s1Tag": "Showcase & Custom",
+        "solutions.s1Title": "Professional & Institutional Websites",
+        "solutions.s1Short": "Modern, fast, responsive, SEO-ready websites tailored to strengthen your online presence.",
+        "solutions.s2Tag": "Business Platforms",
+        "solutions.s2Title": "Web Applications & Management Portals",
+        "solutions.s2Short": "Custom collaborative platforms, internal management systems, analytics dashboards, and secure REST APIs.",
+        "solutions.s3Tag": "Healthcare Sector",
+        "solutions.s3Title": "Web Solutions for Health & Data",
+        "solutions.s3Short": "Tracking, scheduling, traceability, reporting dashboards, and workflow automation for medical environments.",
+        "solutions.s4Tag": "Production Ready",
+        "solutions.s4Title": "Web Installation, Hosting & Security",
+        "solutions.s4Short": "Turnkey web solution installation, Linux/Docker server setup, custom domains, SSL/HTTPS, and maintenance.",
+        "solutions.inspect": "View details →",
+        "approach.label": "Methodology",
+        "approach.title": "From Concept to Complete Installation",
+        "approach.t1Title": "Requirements Analysis & Architecture",
+        "approach.t1Badge": "Step 01",
+        "approach.t1Sub": "Functional scoping, data modeling & technical stack",
+        "approach.t1Desc": "Clarifying your goals, structuring the database, and selecting a reliable, scalable web architecture.",
+        "approach.t2Title": "Web Development & Integration",
+        "approach.t2Badge": "Step 02",
+        "approach.t2Sub": "Modern interfaces, solid back-end & security",
+        "approach.t2Desc": "Building the website or web platform with responsive UI, secure APIs, fast loading, and mobile readiness.",
+        "approach.t3Title": "Installation, Deployment & Go-Live",
+        "approach.t3Badge": "Step 03",
+        "approach.t3Sub": "Server setup, hosting, HTTPS & quality checks",
+        "approach.t3Desc": "Complete production rollout: hosting setup, SSL certificates, backups, and security verification.",
+        "approach.t4Title": "Onboarding, Maintenance & Growth",
+        "approach.t4Badge": "Step 04",
+        "approach.t4Sub": "Handover, technical support & continuous evolution",
+        "approach.t4Desc": "Smooth handover, post-installation support, and seamless addition of new features as your needs grow.",
+        "stack.label": "Technical Ecosystem",
+        "stack.title": "Languages, Frameworks, Databases & Tools",
+        "stack.sub": "Filter by category or click any technology to see related web solution areas.",
+        "stack.all": "All (25)",
+        "stack.front": "Frontend & Mobile",
+        "stack.db": "Databases",
+        "stack.data": "Data, AI & DevOps",
+        "contact.label": "Direct Contact",
+        "contact.title": "Need a website, custom web solution, or deployment?",
+        "contact.desc": "Compose your message in seconds on the right and launch it directly on WhatsApp or Email, or copy my contact details in one click.",
+        "contact.copy": "Copy",
+        "contact.open": "Open",
+        "contact.topicLabel": "1. Select your need",
+        "contact.topicWeb": "Website / Web Solution",
+        "contact.topicMed": "MedTech Solution",
+        "contact.topicInstall": "Installation & Deployment",
+        "contact.topicAudit": "Consulting / Audit",
+        "contact.nameLabel": "2. Your name (optional)",
+        "contact.namePh": "e.g. Dr. Karim / Youssef",
+        "contact.noteLabel": "3. Quick details",
+        "contact.notePh": "Briefly describe your need or idea...",
+        "contact.previewTitle": "Message preview",
+        "contact.sendWa": "Send via WhatsApp",
+        "contact.sendMail": "Send via Email",
+        "modal.features": "What's included",
+        "modal.stack": "Technologies used",
+        "modal.close": "Close",
+        "modal.discuss": "Discuss this need",
+        "footer.copy": "© 2026 Mohammed Behar — State Engineer • Tech & MedTech • Morocco",
+        copied: "Copied to clipboard!"
+      }
+    };
+
+    const ROLES = {
+      fr: [
+        "Conception & Développement de Sites Web Modernes",
+        "Installation & Déploiement de Solutions Web",
+        "Applications Full-Stack, APIs & Bases de Données",
+        "Santé Numérique, MedTech, Data & IA"
+      ],
+      en: [
+        "Modern Website Design & Development",
+        "Turnkey Web Solution Installation & Deployment",
+        "Full-Stack Applications, APIs & Databases",
+        "Digital Health, MedTech, Data & AI"
+      ]
+    };
+
+    const PILLARS = {
+      it: {
+        fr: {
+          title: "Informatique, Outils Numériques & IA Pratique",
+          desc: "Partage de conseils pratiques sur le web, les outils numériques, l'intelligence artificielle et les technologies utiles au quotidien.",
+          bullets: [
+            "Bonnes pratiques web, architectures modernes & sécurité",
+            "Outils IA & productivité pour étudiants et professionnels",
+            "Veille sur les innovations numériques et MedTech"
+          ]
+        },
+        en: {
+          title: "IT, Digital Tools & Practical AI",
+          desc: "Practical guidance on web technologies, artificial intelligence, digital tools, and modern workflows for everyday productivity.",
+          bullets: [
+            "Web engineering best practices, architecture & security",
+            "AI tools & productivity workflows for students and teams",
+            "Insights on emerging digital and MedTech innovations"
+          ]
+        }
+      },
+      med: {
+        fr: {
+          title: "Études de Médecine & Outils Digitaux",
+          desc: "Des ressources et méthodes pratiques pour aider les étudiants en médecine à mieux s'organiser et tirer profit du numérique et de l'IA.",
+          bullets: [
+            "Outils numériques pour révisions, fiches et organisation médicale",
+            "Passerelles entre informatique et domaine médical",
+            "Méthodologie et ressources fiables pour progresser efficacement"
+          ]
+        },
+        en: {
+          title: "Medical Studies & Digital Workflows",
+          desc: "Practical resources and methods helping medical students stay organized and leverage digital tools and AI effectively.",
+          bullets: [
+            "Digital tools for medical notes, revision & planning",
+            "Bridging computer science skills with healthcare careers",
+            "Study methods and curated educational resources"
+          ]
+        }
+      },
+      health: {
+        fr: {
+          title: "Santé Générale, Prévention & E-Santé",
+          desc: "Rendre l'information santé et les avancées technologiques médicales claires, accessibles et utiles au quotidien.",
+          bullets: [
+            "Partage clair sur la santé générale et la prévention",
+            "Comment les solutions numériques améliorent le suivi médical",
+            "Sensibilisation aux bonnes pratiques santé à l'ère digitale"
+          ]
+        },
+        en: {
+          title: "General Health, Prevention & E-Health",
+          desc: "Making health awareness and medical technology breakthroughs clear, accessible, and genuinely useful in daily life.",
+          bullets: [
+            "Clear, accessible sharing on general health and prevention",
+            "How digital tools improve healthcare workflows and follow-up",
+            "Healthy digital habits and trustworthy health information"
+          ]
+        }
+      }
+    };
+
+    const SOLUTIONS = {
+      sites: {
+        category: "web",
+        topic: "web",
+        techs: ["HTML5 / CSS3", "JavaScript", "TypeScript", "React", "Angular", "TailwindCSS", "Bootstrap"],
+        fr: {
+          cat: "Sites Web",
+          org: "Conception & Mise en Ligne",
+          title: "Sites Web Professionnels & Institutionnels",
+          summary: "Création complète de sites web sur mesure : design moderne, expérience fluide sur mobile et ordinateur, vitesse de chargement optimisée et mise en ligne clé en main.",
+          features: [
+            "Design responsive soigné, adapté à l'image de votre activité ou cabinet",
+            "Structure claire, formulaires interactifs et intégration WhatsApp / Email",
+            "Optimisation des performances, du référencement (SEO) et de l'accessibilité",
+            "Installation complète avec nom de domaine, certificat HTTPS et accompagnement"
+          ]
+        },
+        en: {
+          cat: "Websites",
+          org: "Design & Go-Live",
+          title: "Professional & Institutional Websites",
+          summary: "End-to-end creation of tailored websites featuring modern visuals, smooth mobile and desktop UX, fast performance, and turnkey online deployment.",
+          features: [
+            "Polished responsive design tailored to your brand, practice, or company",
+            "Clean layout, interactive inquiry flows, and WhatsApp / Email integration",
+            "Performance optimization, SEO readiness, and accessibility best practices",
+            "Complete setup with custom domain, HTTPS security, and handover support"
+          ]
+        }
+      },
+      webapps: {
+        category: "web",
+        topic: "web",
+        techs: ["Java / JEE", "Spring Boot", "Spring MVC", "PHP", "Laravel", "Symfony", "Angular", "React", "React Native", "MySQL", "PostgreSQL", "MongoDB (NoSQL)"],
+        fr: {
+          cat: "Full-Stack",
+          org: "Applications & Portails Métier",
+          title: "Applications Web & Portails de Gestion",
+          summary: "Développement sur mesure d'applications web complètes pour digitaliser vos opérations : gestion interne, espaces utilisateurs, facturation, suivi et tableaux de bord.",
+          features: [
+            "Architecture back-end & front-end évolutive avec APIs REST sécurisées",
+            "Gestion des comptes, rôles utilisateurs et authentification sécurisée",
+            "Bases de données structurées, tableaux de bord et exports / reporting",
+            "Adaptation possible en application mobile et intégration à vos outils existants"
+          ]
+        },
+        en: {
+          cat: "Full-Stack",
+          org: "Custom Business Platforms",
+          title: "Web Applications & Management Portals",
+          summary: "Custom full-stack web applications designed to digitize your operations: internal management, user portals, billing, tracking, and decision dashboards.",
+          features: [
+            "Scalable backend & frontend architecture powered by secure REST APIs",
+            "Role-based access control and modern authentication standards",
+            "Structured relational or NoSQL databases, analytics dashboards & reporting",
+            "Extensible to mobile platforms and seamless integration with existing workflows"
+          ]
+        }
+      },
+      medsolutions: {
+        category: "medtech",
+        topic: "medtech",
+        techs: ["Spring Boot", "Python", "Angular", "React", "MySQL", "PostgreSQL", "Intelligence Artificielle", "Data Science"],
+        fr: {
+          cat: "MedTech",
+          org: "Santé Numérique & Data",
+          title: "Solutions Web pour la Santé & Data",
+          summary: "Conception et déploiement de solutions numériques dédiées au secteur médical et académique : organisation, traçabilité, analyse de données et aide à la décision.",
+          features: [
+            "Digitalisation fiable des flux cliniques, logistiques et administratifs",
+            "Interfaces intuitives pensées pour un usage quotidien fluide et sécurisé",
+            "Exploitation des données, tableaux de bord et automatisation intelligente",
+            "Respect rigoureux des bonnes pratiques de sécurité et confidentialité"
+          ]
+        },
+        en: {
+          cat: "MedTech",
+          org: "Digital Health & Data",
+          title: "Web Solutions for Health & Data",
+          summary: "Design and deployment of web systems tailored to healthcare and academic environments: scheduling, traceability, data analytics, and decision support.",
+          features: [
+            "Reliable digitization of clinical, operational, and administrative workflows",
+            "Clean, fast interfaces designed for smooth daily professional use",
+            "Data processing, operational dashboards, and intelligent automation",
+            "Strong focus on security, data integrity, and confidentiality best practices"
+          ]
+        }
+      },
+      install: {
+        category: "infra",
+        topic: "install",
+        techs: ["Docker", "Linux", "Git", "MySQL", "PostgreSQL", "PHP", "Java / JEE", "Python", "C# / .NET", "C / C++"],
+        fr: {
+          cat: "Déploiement",
+          org: "Installation & Infrastructure Web",
+          title: "Installation, Hébergement & Sécurisation Web",
+          summary: "Prise en charge complète de l'installation et de la mise en production de vos sites et solutions web, qu'il s'agisse d'un nouveau déploiement ou d'une migration.",
+          features: [
+            "Installation clé en main de solutions web sur serveur dédié, VPS ou cloud",
+            "Configuration Linux, Docker, bases de données, nom de domaine et SSL/HTTPS",
+            "Mise en place des sauvegardes automatiques et optimisation des performances",
+            "Audit technique, résolution de bugs, mises à jour et maintenance continue"
+          ]
+        },
+        en: {
+          cat: "Deployment",
+          org: "Installation & Web Infrastructure",
+          title: "Web Installation, Hosting & Security",
+          summary: "Complete handling of installation and production rollout for your websites and web systems, whether launching fresh or migrating existing platforms.",
+          features: [
+            "Turnkey installation of web solutions on VPS, dedicated servers, or cloud",
+            "Linux & Docker setup, database tuning, custom domains, and SSL/HTTPS",
+            "Automated backup strategies and server performance optimization",
+            "Technical audits, troubleshooting, upgrades, and ongoing maintenance"
+          ]
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem("mb_lang") || "fr";
+    let currentPillar = "it";
+    let currentTopic = "web";
+    let activeModalProjectId = null;
+
+    /* =======================
+       2. TRANSLATION ENGINE
+    ======================== */
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("mb_lang", lang);
+      document.documentElement.lang = lang;
+      document.title = I18N[lang].pageTitle;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
+      });
+
+      renderPillar(currentPillar);
+      updateEcgLabels();
+      updateMessagePreview();
+      if (activeModalProjectId) openProjectModal(activeModalProjectId);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    /* =======================
+       3. ROTATING SPECIALTY
+    ======================== */
+    const roleTextEl = document.getElementById("roleText");
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function tickRole() {
+      const list = ROLES[currentLang];
+      const full = list[roleIdx % list.length];
+      if (!isDeleting) {
+        charIdx++;
+        roleTextEl.textContent = full.slice(0, charIdx);
+        if (charIdx >= full.length) {
+          isDeleting = true;
+          setTimeout(tickRole, 2200);
+          return;
+        }
+        setTimeout(tickRole, 34);
+      } else {
+        charIdx--;
+        roleTextEl.textContent = full.slice(0, Math.max(0, charIdx));
+        if (charIdx <= 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % list.length;
+          setTimeout(tickRole, 320);
+          return;
+        }
+        setTimeout(tickRole, 18);
+      }
+    }
+    setTimeout(tickRole, 700);
+
+    /* =======================
+       4. LIVE ECG CANVAS
+    ======================== */
+    const ecgCanvas = document.getElementById("ecgCanvas");
+    const ecgCtx = ecgCanvas.getContext("2d");
+    const ecgStatus = document.getElementById("ecgStatus");
+    const ecgModeBtn = document.getElementById("ecgModeBtn");
+    const ecgPauseBtn = document.getElementById("ecgPauseBtn");
+
+    let ecgPaused = false;
+    let ecgBoost = false;
+    let ecgPhase = 0;
+    let ecgPoints = [];
+
+    function resizeEcg() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = ecgCanvas.clientWidth || 420;
+      const h = 52;
+      ecgCanvas.width = w * dpr;
+      ecgCanvas.height = h * dpr;
+      ecgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ecgPoints = new Array(Math.ceil(w)).fill(h * 0.56);
+    }
+    resizeEcg();
+    window.addEventListener("resize", resizeEcg);
+
+    function ecgSample(t) {
+      const p = t % 1;
+      let y = 0;
+      if (p > 0.12 && p < 0.22) y = -0.18 * Math.sin(((p - 0.12) / 0.1) * Math.PI);
+      else if (p >= 0.28 && p < 0.31) y = 0.22 * ((p - 0.28) / 0.03);
+      else if (p >= 0.31 && p < 0.35) y = 0.22 - 1.15 * ((p - 0.31) / 0.04);
+      else if (p >= 0.35 && p < 0.39) y = -0.93 + 1.32 * ((p - 0.35) / 0.04);
+      else if (p >= 0.39 && p < 0.43) y = 0.39 * (1 - (p - 0.39) / 0.04);
+      else if (p >= 0.54 && p < 0.72) y = -0.26 * Math.sin(((p - 0.54) / 0.18) * Math.PI);
+      return y;
+    }
+
+    function updateEcgLabels() {
+      const bpm = ecgBoost ? 92 : 72;
+      ecgStatus.textContent = ecgPaused ? "PAUSED" : `LIVE MEDTECH • ${bpm} BPM`;
+      ecgModeBtn.textContent = ecgBoost ? I18N[currentLang]["hero.ecgCalm"] : I18N[currentLang]["hero.ecgBoost"];
+      ecgPauseBtn.textContent = ecgPaused ? I18N[currentLang]["hero.ecgPlay"] : I18N[currentLang]["hero.ecgPause"];
+    }
+
+    ecgModeBtn.addEventListener("click", () => {
+      ecgBoost = !ecgBoost;
+      ecgModeBtn.classList.toggle("active", !ecgBoost);
+      updateEcgLabels();
+    });
+
+    ecgPauseBtn.addEventListener("click", () => {
+      ecgPaused = !ecgPaused;
+      ecgPauseBtn.classList.toggle("active", ecgPaused);
+      updateEcgLabels();
+    });
+
+    function animateEcg() {
+      const w = ecgCanvas.clientWidth || 420;
+      const h = 52;
+      if (!ecgPaused) {
+        const speed = ecgBoost ? 0.017 : 0.012;
+        for (let step = 0; step < 2; step++) {
+          ecgPhase += speed;
+          const val = h * 0.58 + ecgSample(ecgPhase) * (h * 0.42);
+          ecgPoints.push(val);
+          if (ecgPoints.length > Math.ceil(w)) ecgPoints.shift();
+        }
+      }
+
+      ecgCtx.clearRect(0, 0, w, h);
+
+      ecgCtx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+      ecgCtx.lineWidth = 1;
+      ecgCtx.beginPath();
+      ecgCtx.moveTo(0, h * 0.58);
+      ecgCtx.lineTo(w, h * 0.58);
+      ecgCtx.stroke();
+
+      const grad = ecgCtx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.15)");
+      grad.addColorStop(0.55, "#38bdf8");
+      grad.addColorStop(1, "#10b981");
+
+      ecgCtx.strokeStyle = grad;
+      ecgCtx.lineWidth = 2.2;
+      ecgCtx.lineJoin = "round";
+      ecgCtx.beginPath();
+      for (let i = 0; i < ecgPoints.length; i++) {
+        if (i === 0) ecgCtx.moveTo(i, ecgPoints[i]);
+        else ecgCtx.lineTo(i, ecgPoints[i]);
+      }
+      ecgCtx.stroke();
+
+      const lastX = ecgPoints.length - 1;
+      const lastY = ecgPoints[lastX];
+      if (lastY !== undefined) {
+        ecgCtx.fillStyle = "#34d399";
+        ecgCtx.shadowColor = "#10b981";
+        ecgCtx.shadowBlur = 10;
+        ecgCtx.beginPath();
+        ecgCtx.arc(lastX, lastY, 3, 0, Math.PI * 2);
+        ecgCtx.fill();
+        ecgCtx.shadowBlur = 0;
+      }
+
+      requestAnimationFrame(animateEcg);
+    }
+    animateEcg();
+
+    /* =======================
+       5. BIO-DATA PARTICLE CANVAS
+    ======================== */
+    const bioCanvas = document.getElementById("bioCanvas");
+    const bioCtx = bioCanvas.getContext("2d");
+    let nodes = [];
+    const mouse = { x: -999, y: -999 };
+
+    function initBioCanvas() {
+      bioCanvas.width = window.innerWidth;
+      bioCanvas.height = window.innerHeight;
+      const count = window.innerWidth < 768 ? 26 : 48;
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * bioCanvas.width,
+        y: Math.random() * bioCanvas.height,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: Math.random() * 1.8 + 1.1
+      }));
+    }
+    initBioCanvas();
+    window.addEventListener("resize", initBioCanvas);
+
+    window.addEventListener("pointermove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      document.getElementById("spotlight").style.setProperty("--x", `${e.clientX}px`);
+      document.getElementById("spotlight").style.setProperty("--y", `${e.clientY}px`);
+    });
+
+    function animateBio() {
+      bioCtx.clearRect(0, 0, bioCanvas.width, bioCanvas.height);
+      const maxDist = 135;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > bioCanvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > bioCanvas.height) n.vy *= -1;
+
+        const mdx = mouse.x - n.x;
+        const mdy = mouse.y - n.y;
+        const mdist = Math.hypot(mdx, mdy);
+        if (mdist < 180 && mdist > 1) {
+          n.x += (mdx / mdist) * 0.25;
+          n.y += (mdy / mdist) * 0.25;
+        }
+
+        bioCtx.fillStyle = "rgba(56, 189, 248, 0.55)";
+        bioCtx.beginPath();
+        bioCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        bioCtx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.18;
+            bioCtx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            bioCtx.lineWidth = 1;
+            bioCtx.beginPath();
+            bioCtx.moveTo(n.x, n.y);
+            bioCtx.lineTo(m.x, m.y);
+            bioCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateBio);
+    }
+    animateBio();
+
+    /* =======================
+       6. 3D TILT EFFECT
+    ======================== */
+    function bindTilt(el, maxTilt = 7) {
+      el.addEventListener("pointermove", (e) => {
+        if (window.innerWidth < 860) return;
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `perspective(900px) rotateX(${(-y * maxTilt).toFixed(2)}deg) rotateY(${(x * maxTilt).toFixed(2)}deg) translateY(-4px)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "";
+      });
+    }
+    bindTilt(document.getElementById("profileCard"), 9);
+    document.querySelectorAll(".tilt-card").forEach(card => bindTilt(card, 5));
+
+    /* =======================
+       7. TECH & SANTÉ PILLAR TABS
+    ======================== */
+    function renderPillar(key) {
+      currentPillar = key;
+      const data = PILLARS[key][currentLang];
+      document.getElementById("pillarTitle").textContent = data.title;
+      document.getElementById("pillarDesc").textContent = data.desc;
+      const ul = document.getElementById("pillarBullets");
+      ul.innerHTML = data.bullets.map(b => `<li>${b}</li>`).join("");
+
+      document.querySelectorAll(".pillar-tab").forEach(tab => {
+        const isActive = tab.dataset.pillar === key;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+      });
+    }
+
+    document.querySelectorAll(".pillar-tab").forEach(tab => {
+      tab.addEventListener("click", () => renderPillar(tab.dataset.pillar));
+    });
+
+    /* =======================
+       8. SOLUTIONS FILTER & MODAL
+    ======================== */
+    const projectCards = document.querySelectorAll(".project-card");
+    document.querySelectorAll("#projectFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll("#projectFilters .filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        projectCards.forEach(card => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const projectModal = document.getElementById("projectModal");
+    function openProjectModal(id) {
+      const item = SOLUTIONS[id];
+      if (!item) return;
+      activeModalProjectId = id;
+      const copy = item[currentLang];
+      const catEl = document.getElementById("modalCat");
+      catEl.textContent = copy.cat;
+      catEl.className = `project-cat ${item.category === "web" ? "web" : item.category === "infra" ? "infra" : ""}`;
+      document.getElementById("modalTitle").textContent = copy.title;
+      document.getElementById("modalOrg").textContent = copy.org;
+      document.getElementById("modalSummary").textContent = copy.summary;
+      document.getElementById("modalFeatures").innerHTML = copy.features.map(f => `<li>${f}</li>`).join("");
+      document.getElementById("modalTags").innerHTML = item.techs.map(t => `<span class="tag">${t}</span>`).join("");
+
+      projectModal.classList.add("open");
+      projectModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.remove("open");
+      projectModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      activeModalProjectId = null;
+    }
+
+    projectCards.forEach(card => {
+      card.addEventListener("click", () => openProjectModal(card.dataset.projectId));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProjectModal(card.dataset.projectId);
         }
       });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach((el, idx) => {
-      el.style.transitionDelay = `${Math.min(idx * 60, 240)}ms`;
-      observer.observe(el);
     });
 
-    // Subtle cursor spotlight
-    const spotlight = document.getElementById('spotlight');
-    window.addEventListener('pointermove', (e) => {
-      spotlight.style.setProperty('--x', `${e.clientX}px`);
-      spotlight.style.setProperty('--y', `${e.clientY}px`);
+    document.getElementById("modalClose").addEventListener("click", closeProjectModal);
+    document.getElementById("modalCloseBtn").addEventListener("click", closeProjectModal);
+    projectModal.addEventListener("click", (e) => {
+      if (e.target === projectModal) closeProjectModal();
     });
+
+    document.getElementById("modalDiscussBtn").addEventListener("click", () => {
+      if (activeModalProjectId) {
+        const item = SOLUTIONS[activeModalProjectId];
+        selectTopic(item.topic);
+        const note = document.getElementById("visitorNote");
+        const title = item[currentLang].title;
+        note.value = currentLang === "fr"
+          ? `Je souhaite échanger autour de : "${title}".`
+          : `I would like to discuss: "${title}".`;
+        updateMessagePreview();
+      }
+      closeProjectModal();
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* =======================
+       9. INTERACTIVE STACK EXPLORER
+    ======================== */
+    const stackPills = document.querySelectorAll(".stack-pill");
+    const stackMatchBar = document.getElementById("stackMatchBar");
+    const stackMatchText = document.getElementById("stackMatchText");
+    const stackMatchLinks = document.getElementById("stackMatchLinks");
+
+    document.querySelectorAll("#stackFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.stackCat;
+        document.querySelectorAll("#stackFilters .filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        stackPills.forEach(pill => {
+          const visible = cat === "all" || pill.dataset.cat === cat;
+          pill.classList.toggle("dimmed", !visible);
+        });
+      });
+    });
+
+    stackPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        const already = pill.classList.contains("selected");
+        stackPills.forEach(p => p.classList.remove("selected"));
+        if (already) {
+          stackMatchBar.classList.remove("visible");
+          return;
+        }
+        pill.classList.add("selected");
+        const tech = pill.dataset.tech;
+        const matches = Object.entries(SOLUTIONS).filter(([, s]) => s.techs.includes(tech));
+
+        stackMatchBar.classList.add("visible");
+        if (matches.length > 0) {
+          stackMatchText.textContent = currentLang === "fr"
+            ? `${tech} — mobilisé dans :`
+            : `${tech} — used across:`;
+          stackMatchLinks.innerHTML = matches.map(([id, s]) =>
+            `<button type="button" class="match-chip" data-open-proj="${id}">${s[currentLang].title} →</button>`
+          ).join("");
+          stackMatchLinks.querySelectorAll("[data-open-proj]").forEach(btn => {
+            btn.addEventListener("click", () => openProjectModal(btn.dataset.openProj));
+          });
+        } else {
+          stackMatchText.textContent = currentLang === "fr"
+            ? `${tech} — disponible pour vos sites, solutions web, data ou déploiements.`
+            : `${tech} — available for your websites, web platforms, data, or deployments.`;
+          stackMatchLinks.innerHTML = `<button type="button" class="match-chip" id="stackAskBtn">${currentLang === "fr" ? "Discuter d'un besoin →" : "Discuss a need →"}</button>`;
+          document.getElementById("stackAskBtn").addEventListener("click", () => {
+            document.getElementById("visitorNote").value = currentLang === "fr"
+              ? `Besoin technique autour de ${tech}.`
+              : `Technical inquiry involving ${tech}.`;
+            updateMessagePreview();
+            document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+          });
+        }
+      });
+    });
+
+    /* =======================
+       10. INTERACTIVE CONTACT BUILDER
+    ======================== */
+    const TOPIC_TEXT = {
+      fr: {
+        web: "la conception ou le développement d'un site / solution web",
+        medtech: "une solution numérique pour la santé (MedTech)",
+        install: "l'installation ou le déploiement d'une solution web",
+        audit: "une consultation ou un audit technique"
+      },
+      en: {
+        web: "designing or building a website / web solution",
+        medtech: "a digital health (MedTech) solution",
+        install: "installing or deploying a web solution",
+        audit: "a technical consultation or audit"
+      }
+    };
+
+    const visitorName = document.getElementById("visitorName");
+    const visitorNote = document.getElementById("visitorNote");
+    const messagePreview = document.getElementById("messagePreview");
+    const sendWaBtn = document.getElementById("sendWaBtn");
+    const sendMailBtn = document.getElementById("sendMailBtn");
+
+    function selectTopic(topic) {
+      currentTopic = topic;
+      document.querySelectorAll("#topicChips .topic-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.topic === topic);
+      });
+      updateMessagePreview();
+    }
+
+    document.querySelectorAll("#topicChips .topic-chip").forEach(chip => {
+      chip.addEventListener("click", () => selectTopic(chip.dataset.topic));
+    });
+
+    document.querySelectorAll("[data-select-topic]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectTopic(btn.dataset.selectTopic);
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => visitorNote.focus(), 550);
+      });
+    });
+
+    function updateMessagePreview() {
+      const name = visitorName.value.trim();
+      const note = visitorNote.value.trim();
+      const topicPhrase = TOPIC_TEXT[currentLang][currentTopic];
+
+      let msg = currentLang === "fr"
+        ? `Bonjour Mohammed${name ? `, je suis ${name}` : ""}. Je vous contacte au sujet de ${topicPhrase}.`
+        : `Hello Mohammed${name ? `, I'm ${name}` : ""}. I'm reaching out regarding ${topicPhrase}.`;
+
+      if (note) msg += ` ${note}`;
+
+      messagePreview.textContent = msg;
+      sendWaBtn.href = `https://wa.me/212691011087?text=${encodeURIComponent(msg)}`;
+      const subj = currentLang === "fr"
+        ? `Contact Portfolio — ${topicPhrase}`
+        : `Portfolio Inquiry — ${topicPhrase}`;
+      sendMailBtn.href = `mailto:Mohammed.behar@ump.ac.ma?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+    }
+
+    visitorName.addEventListener("input", updateMessagePreview);
+    visitorNote.addEventListener("input", updateMessagePreview);
+
+    /* =======================
+       11. COPY TO CLIPBOARD + TOAST
+    ======================== */
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.querySelectorAll(".copy-btn[data-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          showToast(I18N[currentLang].copied);
+        } catch {
+          showToast(btn.dataset.copy);
+        }
+      });
+    });
+
+    /* =======================
+       12. MOBILE DRAWER, SCROLL SPY, REVEAL & BACK-TO-TOP
+    ======================== */
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function setDrawer(open) {
+      mobileDrawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    document.getElementById("menuToggle").addEventListener("click", () => setDrawer(true));
+    document.getElementById("drawerClose").addEventListener("click", () => setDrawer(false));
+    drawerBackdrop.addEventListener("click", () => setDrawer(false));
+    mobileDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setDrawer(false)));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProjectModal();
+        setDrawer(false);
+      }
+    });
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 55, 200)}ms`;
+      revealObs.observe(el);
+    });
+
+    const scrollProgress = document.getElementById("scrollProgress");
+    const backTop = document.getElementById("backTop");
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${pct}%`;
+      backTop.classList.toggle("visible", scrollTop > 420);
+
+      let currentId = "";
+      for (const sec of sections) {
+        if (scrollTop >= sec.offsetTop - 140) currentId = sec.id;
+      }
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
+    }, { passive: true });
+
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
